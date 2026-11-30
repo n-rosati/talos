@@ -1,0 +1,13 @@
+{
+    "packageRules": [
+        {
+            "description": "Schedule Renovate updates to reduce noise",
+            "matchDepNames": [
+                "renovate"
+            ],
+            "schedule": [
+                "0 */12 * * *"
+            ]
+        }
+    ]
+}

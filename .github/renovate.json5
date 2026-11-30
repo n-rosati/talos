@@ -11,7 +11,8 @@
         "github>n-rosati/talos//.github/renovate/kinds.json5",
         "github>n-rosati/talos//.github/renovate/labels.json5",
         "github>n-rosati/talos//.github/renovate/automerge.json5",
-        "github>n-rosati/talos//.github/renovate/commitMessages.json5"
+        "github>n-rosati/talos//.github/renovate/commitMessages.json5",
+        "github>n-rosati/talos//.github/renovate/customSchedules.json5"
     ],
     "pre-commit": {
         "enabled": true
