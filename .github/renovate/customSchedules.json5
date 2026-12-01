@@ -3,7 +3,7 @@
         {
             "description": "Schedule Renovate updates to reduce noise",
             "matchDepNames": [
-                "renovate"
+                "renovate/renovate"
             ],
             "schedule": [
                 "0 */12 * * *"
