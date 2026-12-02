@@ -11,7 +11,8 @@
                 "pinDigest"
             ],
             "matchPackageNames": [
-                "!/siderolabs/"
+                "!/siderolabs/",
+                "!/devcontainer/" // Temporary, until I want to update devcontainer to Clustertool v5
             ],
             "addLabels": [
                 "automerge"
