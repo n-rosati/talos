@@ -6,7 +6,7 @@ resources:
   - github-release-monitor/ks.yaml
   - homepage/ks.yaml
   - jdownloader2/ks.yaml
-  # - matrix/ks.yaml
+  - matrix/ks.yaml
   - nextcloud/ks.yaml
   - ntfy/ks.yaml
   - ollama/ks.yaml
