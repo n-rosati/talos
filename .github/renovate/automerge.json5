@@ -2,28 +2,7 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "packageRules": [
         {
-            "description": "Don't autmerge any major updates, likely breaking",
-            "matchUpdateTypes": [
-                "major"
-            ],
-            "automerge": false
-        },
-        {
-            "description": [
-                "Block automerge for Kubelet and Talos"
-            ],
-            "matchUpdateTypes": [
-                "major",
-                "minor",
-                "patch"
-            ],
-            "automerge": false,
-            "matchPackageNames": [
-                "/siderolabs/"
-            ]
-        },
-        {
-            "description": "Automerge enable",
+            "description": "Automerge non-major updates, except Talos/Kubelet",
             "matchUpdateTypes": [
                 "minor",
                 "patch",
@@ -31,22 +10,28 @@
                 "pin",
                 "pinDigest"
             ],
+            "matchPackageNames": [
+                "!/siderolabs/"
+            ],
             "addLabels": [
                 "automerge"
             ]
         },
         {
-            "description": "Special schedule for game services",
+            "description": "Automerge only overnight for game services",
             "matchFileNames": [
                 "**/games/**"
             ],
-            "automerge": true,
             "automergeSchedule": [
                 "* 3-7 * * *"
-            ]
+            ],
+            "addLabels": [
+                "scheduled-automerge"
+            ],
+            "automerge": true
         },
         {
-            "description": "Special schedule for apps where restarting would be disruptive",
+            "description": "Automerge only overnight for apps where restarts are disruptive",
             "matchDepNames": [
                 "app-template",
                 "authelia",
@@ -54,10 +39,13 @@
                 "ollama",
                 "wg-easy"
             ],
-            "automerge": true,
             "automergeSchedule": [
                 "* 3-7 * * *"
-            ]
+            ],
+            "addLabels": [
+                "scheduled-automerge"
+            ],
+            "automerge": true
         }
     ]
 }
