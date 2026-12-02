@@ -12,11 +12,10 @@
             ],
             "matchPackageNames": [
                 "!/siderolabs/"
+            ],
+            "addLabels": [
+                "automerge"
             ]
-            // ,
-            // "addLabels": [
-            //     "automerge"
-            // ]
         },
         {
             "description": "Automerge only overnight for game services",
