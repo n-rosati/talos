@@ -26,7 +26,7 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/starosdev/scrutiny
-      tag: 1.80.3@sha256:3f1cbb352d884ccf79e50efbb8e411b100f59fccd10bd5c2a832f31ff7276ff9
+      tag: 1.80.4@sha256:6968b56304245b8453522c6efc6e01f311dbeeef91cb9443d57fef6c91e5b59c
     service:
       main:
         type: LoadBalancer
