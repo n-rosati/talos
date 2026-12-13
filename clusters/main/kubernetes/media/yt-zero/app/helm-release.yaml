@@ -1,0 +1,135 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ytzero
+  namespace: ytzero
+spec:
+  interval: 2m
+  timeout: 20m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.0.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  releaseName: ytzero
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    release_name: ytzero
+    global:
+      stopAll: false
+    image:
+      repository: ghcr.io/pelski/ytzero
+      pullPolicy: IfNotPresent
+      tag: 2026.12.6
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: ytzero
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 3001
+            protocol: http
+            targetPort: 80
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        hosts:
+          - host: ytzero.${DOMAIN_0}
+        integrations:
+          certManager:
+            enabled: true
+            certificateIssuer: le-prod
+          nginx:
+            enabled: true
+            auth:
+              type: authelia
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
+              externalHost: ${AUTHELIA_EXTERNAL_DNS}
+          homepage:
+            enabled: true
+            name: YTZero
+            description: Simple YouTube front end
+            icon: https://github.com/Pelski/ytzero/blob/main/docs/assets/icon.svg
+            group: Media
+            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            widget:
+              enabled: false
+    persistence:
+      data:
+        enabled: true
+        type: pvc
+        mountPath: /data
+        volsync:
+          - name: uploads
+            type: restic
+            credentials: home-s3
+            dest:
+              enabled: true
+            src:
+              enabled: true
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /api/health
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /api/health
+                startup:
+                  enabled: true
+                  type: http
+                  path: /api/health
+              env:
+                APP_URL: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+                DATABASE_URL:
+                  secretKeyRef:
+                    expandObjectName: false
+                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    key: urlnossl
+                YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}
+    dependencies:
+      postgresql:
+        enabled: true
+        depconfig:
+          postgresqlDatabase: ytzero
+          postgresqlUsername: ytzero
+          password: ${YTZERO_DB_PASSWORD}
+        operator:
+          mode: standalone
+          backups:
+            enabled: true
+            revision: "1"
+            credentials: home-s3
+          recovery:
+            revision: "1"
+            credentials: home-s3
+          monitoring:
+            enablePodMonitor: true
+          cluster:
+            instances: 1
+            singleNode: true
