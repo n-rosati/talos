@@ -4,4 +4,3 @@ resources:
   - jellyfin/ks.yaml
   - tdarr/ks.yaml
   - ytzero/ks.yaml
-  - yt-zero/ks.yaml
