@@ -47,7 +47,7 @@ spec:
             enabled: true
             port: 3001
             protocol: http
-            targetPort: 80
+            targetPort: 3001
     ingress:
       main:
         enabled: true
@@ -74,6 +74,8 @@ spec:
             widget:
               enabled: false
     persistence:
+      shared:
+        enabled: false
       data:
         enabled: true
         type: pvc
@@ -111,6 +113,7 @@ spec:
                     expandObjectName: false
                     name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
                     key: urlnossl
+                YTZERO_BACKGROUND_TASKS: 1
                 YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}
     dependencies:
       postgresql:
