@@ -32,25 +32,20 @@ spec:
         integrations:
           metallb:
             enabled: true
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
           - host: ollama.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: Ollama
