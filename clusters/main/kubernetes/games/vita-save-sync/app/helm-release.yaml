@@ -40,18 +40,13 @@ spec:
             port: 3000
             protocol: http
             targetPort: 3000
-    ingress:
+    envoy:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: vss.${DOMAIN_0}
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
-            enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - vss.${DOMAIN_0}
     persistence:
       data:
         enabled: true
