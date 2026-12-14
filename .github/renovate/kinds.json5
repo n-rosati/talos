@@ -17,6 +17,7 @@
             "home-ops-mirror": "oci://ghcr.io/home-operations/charts-mirror",
             "ingress-nginx": "oci://registry.k8s.io/ingress-nginx/charts",
             "jetstack": "oci://quay.io/jetstack/charts",
+            "k8tz": "https://k8tz.github.io/k8tz/",
             "metallb": "oci://quay.io/metallb/chart",
             "mogenius": "oci://ghcr.io/mogenius/helm-charts",
             "node-feature-discovery": "oci://registry.k8s.io/nfd/charts",
