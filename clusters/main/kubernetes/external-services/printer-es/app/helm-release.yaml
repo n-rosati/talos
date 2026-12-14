@@ -30,7 +30,7 @@ spec:
           main:
             protocol: http
             port: 81
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

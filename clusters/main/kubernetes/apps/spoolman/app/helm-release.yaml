@@ -40,7 +40,7 @@ spec:
         integrations:
           metallb:
             enabled: true
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

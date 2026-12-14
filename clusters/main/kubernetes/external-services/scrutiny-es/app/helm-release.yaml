@@ -31,7 +31,7 @@ spec:
           main:
             protocol: http
             port: 31054
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

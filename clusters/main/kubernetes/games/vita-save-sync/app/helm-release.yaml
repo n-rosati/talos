@@ -40,7 +40,7 @@ spec:
             port: 3000
             protocol: http
             targetPort: 3000
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

@@ -26,7 +26,7 @@ spec:
     release_name: stirling-pdf
     global:
       stopAll: false
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

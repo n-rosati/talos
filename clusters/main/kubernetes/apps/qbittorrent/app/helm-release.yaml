@@ -48,7 +48,7 @@ spec:
             enabled: true
             port: 7656
             protocol: udp
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

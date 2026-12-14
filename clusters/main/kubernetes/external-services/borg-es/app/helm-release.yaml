@@ -30,7 +30,7 @@ spec:
           main:
             protocol: http
             port: 30406
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

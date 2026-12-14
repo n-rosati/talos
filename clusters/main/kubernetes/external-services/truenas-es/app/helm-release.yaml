@@ -31,7 +31,7 @@ spec:
           main:
             protocol: https
             port: 80
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external

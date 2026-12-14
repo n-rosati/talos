@@ -31,7 +31,7 @@ spec:
           main:
             protocol: http
             port: ${S3_PORT}
-    envoy:
+    route:
       main:
         enabled: true
         gateway: envoy-external
