@@ -1,15 +1,11 @@
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/envoyproxy_v1alpha1.json
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: envoy
   namespace: envoy-gateway
 spec:
-  # Run Lua filters (client-ip EnvoyExtensionPolicy) before ext_authz, so Authelia gets the
-  # rewritten X-Forwarded-For. By default Lua runs after ext_authz.
-  filterOrder:
-    - name: envoy.filters.http.lua
-      before: envoy.filters.http.ext_authz
   logging:
     level:
       default: info
@@ -17,7 +13,7 @@ spec:
     type: Kubernetes
     kubernetes:
       envoyDeployment:
-        replicas: 1  # Set to 2 if you are running in a multi-node cluster
+        replicas: 1
         container:
           imageRepository: mirror.gcr.io/envoyproxy/envoy
           resources:
@@ -35,6 +31,7 @@ spec:
         compression:
           type: Zstd
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gatewayclass_v1.json
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
@@ -47,6 +44,7 @@ spec:
     name: envoy
     namespace: envoy-gateway
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gateway_v1.json
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -58,8 +56,6 @@ spec:
     annotations:
       metallb.io/ip-allocated-from-pool: main
       metallb.io/loadBalancerIPs: ${ENVOY_EXTERNAL_IP}
-  # HTTPS comes only from the apps' ListenerSets, each with its own certificate. No wildcard
-  # https listener here: it overlapped every ListenerSet certificate (OverlappingCertificates).
   allowedListeners:
     namespaces:
       from: All
@@ -79,8 +75,9 @@ spec:
       tls:
         certificateRefs:
           - kind: Secret
-            name: certificate-issuer-domain-0-wildcard
+            name: certificate-issuer-domain-wildcard
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gateway_v1.json
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -92,8 +89,6 @@ spec:
     annotations:
       metallb.io/ip-allocated-from-pool: main
       metallb.io/loadBalancerIPs: ${ENVOY_INTERNAL_IP}
-  # HTTPS comes only from the apps' ListenerSets, each with its own certificate. No wildcard
-  # https listener here: it overlapped every ListenerSet certificate (OverlappingCertificates).
   allowedListeners:
     namespaces:
       from: All
@@ -113,8 +108,9 @@ spec:
       tls:
         certificateRefs:
           - kind: Secret
-            name: certificate-issuer-domain-0-wildcard
+            name: certificate-issuer-domain-wildcard
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/backendtrafficpolicy_v1alpha1.json
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
@@ -128,10 +124,6 @@ spec:
       brotli: {}
     - type: Gzip
       gzip: {}
-  # Keep the backends' header case (Accept-Ranges, Content-Range) like nginx did: Samsung
-  # Tizen's media player matches them case-sensitively and can't seek with lowercase ones.
-  http1:
-    preserveHeaderCase: true
   retry:
     numRetries: 2
     retryOn:
@@ -145,38 +137,24 @@ spec:
     http:
       requestTimeout: 0s
 ---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.envoyproxy.io/clienttrafficpolicy_v1alpha1.json
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: ClientTrafficPolicy
 metadata:
-  name: envoy-internal
+  name: envoy
   namespace: envoy-gateway
 spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: envoy-internal
-  # LAN clients connect directly (externalTrafficPolicy: Local keeps their IP);
-  # trust X-Forwarded-For only from pods.
   clientIPDetection:
     xForwardedFor:
       trustedCIDRs:
+        # yaml-language-server-disable String does not match the pattern
         - ${PODNET}
-  # Security headers on every response, replacing a backend's own value. HSTS: ingress-nginx
-  # used to set it; Nextcloud's security check wants at least 15552000s.
-  headers:
-    lateResponseHeaders:
-      set:
-        - name: Strict-Transport-Security
-          value: max-age=15552000
-        # Only headers safe for every app: Referrer-Policy, X-Frame-Options, CSP and
-        # Permissions-Policy differ per app (Grafana in Homepage, Vaultwarden's own values)
-        - name: X-Content-Type-Options
-          value: nosniff
-  http1:
-    preserveHeaderCase: true
   http2:
     onInvalidMessage: TerminateStream
   http3: {}
+  targetSelectors:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
   tcpKeepalive: {}
   tls:
     minVersion: "1.2"
@@ -184,73 +162,7 @@ spec:
       - h2
       - http/1.1
 ---
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: ClientTrafficPolicy
-metadata:
-  name: envoy-external
-  namespace: envoy-gateway
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: envoy-external
-  # Traffic through the Cloudflare tunnel arrives from the cloudflared pod: trust its
-  # X-Forwarded-For (Cloudflare appends the real client last). LAN clients via Blocky
-  # connect directly. Unlike customHeader (CF-Connecting-IP), this mode appends the client
-  # to X-Forwarded-For, so apps (Nextcloud, Authelia) see LAN clients' real IPs as well.
-  clientIPDetection:
-    xForwardedFor:
-      trustedCIDRs:
-        - ${PODNET}
-  # Security headers on every response, replacing a backend's own value. HSTS: ingress-nginx
-  # used to set it; Nextcloud's security check wants at least 15552000s.
-  headers:
-    lateResponseHeaders:
-      set:
-        - name: Strict-Transport-Security
-          value: max-age=15552000
-        # Only headers safe for every app: Referrer-Policy, X-Frame-Options, CSP and
-        # Permissions-Policy differ per app (Grafana in Homepage, Vaultwarden's own values)
-        - name: X-Content-Type-Options
-          value: nosniff
-  http1:
-    preserveHeaderCase: true
-  http2:
-    onInvalidMessage: TerminateStream
-  http3: {}
-  tcpKeepalive: {}
-  tls:
-    minVersion: "1.2"
-    alpnProtocols:
-      - h2
-      - http/1.1
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: EnvoyExtensionPolicy
-metadata:
-  name: client-ip
-  namespace: envoy-gateway
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: envoy-external
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: envoy-internal
-  # Replace X-Forwarded-For with the one client address Envoy determined (clientIPDetection
-  # above), so a client can't put its own entries in front. Authelia uses the first entry
-  # (e.g. for networks rules) and Cloudflare keeps a client-supplied header, appending to it.
-  # Needs enableLua in helm-release.yaml: without it Envoy Gateway answers 500 on every route.
-  lua:
-    - type: Inline
-      inline: |
-        function envoy_on_request(handle)
-          local addr = handle:streamInfo():downstreamRemoteAddress()
-          local ip = addr:match("^%[(.+)%]:%d+$") or addr:match("^(.+):%d+$") or addr
-          handle:headers():replace("x-forwarded-for", ip)
-        end
----
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/httproute_v1.json
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
