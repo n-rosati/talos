@@ -28,6 +28,6 @@ spec:
     keepHistory: false
   values:
     timezone: America/Toronto
-    verbose: true
+    verbose: false
     podSecurityContext:
       runAsNonRoot: false
