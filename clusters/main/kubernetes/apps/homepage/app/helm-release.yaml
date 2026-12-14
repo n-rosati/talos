@@ -33,7 +33,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
           - homepage2.${DOMAIN_0}
