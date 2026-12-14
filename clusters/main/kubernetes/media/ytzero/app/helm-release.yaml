@@ -56,7 +56,7 @@ spec:
           - host: ytzero.${DOMAIN_0}
         integrations:
           certManager:
-            enabled: true
+            enabled: false
             certificateIssuer: le-prod
           nginx:
             enabled: true
