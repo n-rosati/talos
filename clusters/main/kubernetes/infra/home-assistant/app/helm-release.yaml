@@ -41,16 +41,14 @@ spec:
       trusted_proxies:
         - ${PODNET}
         - ${SVCNET}
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: homeassistant.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - homeassistant.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
           homepage:
             enabled: true
             name: Home Assistant
