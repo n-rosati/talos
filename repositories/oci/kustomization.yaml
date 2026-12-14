@@ -6,3 +6,4 @@ resources:
   - flux-manifests.yaml
   - tuppr.yaml
   - forgejo-runner.yaml
+  - envoy-gateway.yaml
