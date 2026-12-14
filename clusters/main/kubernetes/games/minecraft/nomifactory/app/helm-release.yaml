@@ -41,7 +41,6 @@ spec:
     service:
       main:
         enabled: true
-        type: LoadBalancer
         annotations:
           mc-router.itzg.me/externalServerName: "nomifactory.${DOMAIN_0}"
       rcon:

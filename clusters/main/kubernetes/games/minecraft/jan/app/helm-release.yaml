@@ -40,7 +40,7 @@ spec:
         secretKey: ${S3_SECRET_KEY}
     service:
       main:
-        type: LoadBalancer
+        enabled: true
         annotations:
           mc-router.itzg.me/defaultServer: "true"
           mc-router.itzg.me/externalServerName: "jan.${DOMAIN_0}"

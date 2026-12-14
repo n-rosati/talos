@@ -41,7 +41,6 @@ spec:
     service:
       main:
         enabled: true
-        type: LoadBalancer
         annotations:
           mc-router.itzg.me/externalServerName: "ftb-skies-2.${DOMAIN_0}"
       rcon:

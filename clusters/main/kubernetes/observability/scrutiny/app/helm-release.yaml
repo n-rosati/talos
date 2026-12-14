@@ -27,9 +27,6 @@ spec:
     image:
       repository: ghcr.io/starosdev/scrutiny
       tag: 1.81.0@sha256:b9aa6b0c74eba00fc67ad59af0408d95ef61365afca10fd5b66955f5750bcfec
-    service:
-      main:
-        type: LoadBalancer
     ingress:
       main:
         enabled: true

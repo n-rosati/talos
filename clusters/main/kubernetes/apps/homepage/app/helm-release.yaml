@@ -73,8 +73,6 @@ spec:
     addons:
       codeserver:
         enabled: true
-        service:
-          type: ClusterIP
         ingress:
           enabled: true
           ingressClassName: external
