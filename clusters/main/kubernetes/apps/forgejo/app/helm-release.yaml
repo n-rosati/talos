@@ -54,17 +54,15 @@ spec:
             port: 22
             protocol: tcp
             targetPort: 22
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
           - host: code.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
           homepage:
             enabled: true
