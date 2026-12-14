@@ -81,7 +81,7 @@ spec:
         enabled: true
         route:
           enabled: true
-          gateway: envoy-external
+          gateway: envoy-internal
           gatewayNamespace: envoy-gateway
           hostnames:
             - edit-lounge.${DOMAIN_0}

@@ -97,7 +97,7 @@ spec:
         enabled: true
         route:
           enabled: true
-          gateway: envoy-external
+          gateway: envoy-internal
           gatewayNamespace: envoy-gateway
           hostnames:
             - edit-homeassistant.${DOMAIN_0}
