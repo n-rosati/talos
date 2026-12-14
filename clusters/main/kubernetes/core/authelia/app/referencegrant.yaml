@@ -1,17 +1,111 @@
 ---
 # Lets the SecurityPolicies (extAuth) of protected apps use the authelia Service.
 # Add the namespace of every app that is protected by Authelia.
+# Limit of 16 items per `from`
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/referencegrant_v1beta1.json
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
 metadata:
-  name: authelia-extauth
+  name: authelia-extauth-1
   namespace: authelia
 spec:
   from:
     - group: gateway.envoyproxy.io
       kind: SecurityPolicy
+      namespace: github-release-monitor
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
       namespace: homepage
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: jdownloader2
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: ollama
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: part-db
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: pgadmin
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: qbittorrent
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: remmina
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: rss-bridge
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: spoolman
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: stirling-pdf
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: thelounge
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: lldap
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: borg-es
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: scrutiny-es
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: truenas-es
+  to:
+    - group: ""
+      kind: Service
+      name: authelia
+---
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: authelia-extauth-2
+  namespace: authelia
+spec:
+  from:
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: factorio
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: rcon-webadmin
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: esphome
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: home-assistant
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: tdarr
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: ytzero
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: wg-easy
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: grafana
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: scrutiny
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: mc-test
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: headlamp
+    - group: gateway.envoyproxy.io
+      kind: SecurityPolicy
+      namespace: renovate-operator
   to:
     - group: ""
       kind: Service
