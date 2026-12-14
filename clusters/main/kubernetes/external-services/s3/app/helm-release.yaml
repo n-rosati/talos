@@ -31,13 +31,10 @@ spec:
           main:
             protocol: http
             port: ${S3_PORT}
-    ingress:
+    envoy:
       main:
         enabled: true
-        ingressClassName: internal
-        hosts:
-          - host: s3.${DOMAIN_0}
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - s3.${DOMAIN_0}
