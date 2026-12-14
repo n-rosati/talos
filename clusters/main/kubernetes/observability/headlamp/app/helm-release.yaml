@@ -95,7 +95,6 @@ spec:
       hostnames:
         - headlamp.${DOMAIN_0}
 ---
-# See: https://claude.ai/chat/3bce0678-a8af-441c-91b6-58d435dc363c
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
@@ -105,7 +104,7 @@ spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: headlamp # check: kubectl get httproute -n headlamp
+      name: headlamp
   extAuth:
     http:
       backendRefs:

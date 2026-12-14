@@ -15,5 +15,3 @@ spec:
     kind: GitRepository
     name: cluster
   wait: true
-  dependsOn:
-    - name: lldap
