@@ -51,7 +51,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: grm.${DOMAIN_0}
+          - grm.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true

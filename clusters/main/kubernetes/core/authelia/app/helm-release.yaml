@@ -43,7 +43,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: auth.${DOMAIN_0}
+          - auth.${DOMAIN_0}
     dependencies:
       postgresql:
         enabled: true

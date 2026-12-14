@@ -60,7 +60,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: code.${DOMAIN_0}
+          - code.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true

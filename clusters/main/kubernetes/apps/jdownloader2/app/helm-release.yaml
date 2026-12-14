@@ -38,7 +38,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: jdownloader.${DOMAIN_0}
+          - jdownloader.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true

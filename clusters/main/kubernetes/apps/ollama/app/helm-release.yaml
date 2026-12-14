@@ -38,7 +38,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: ollama.${DOMAIN_0}
+          - ollama.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true

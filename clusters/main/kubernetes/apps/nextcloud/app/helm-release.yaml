@@ -39,7 +39,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: nextcloud.${DOMAIN_0}
+          - nextcloud.${DOMAIN_0}
         integrations:
           envoy: 
             enabled: true

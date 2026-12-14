@@ -40,7 +40,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: freshrss.${DOMAIN_0}
+          - freshrss.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true

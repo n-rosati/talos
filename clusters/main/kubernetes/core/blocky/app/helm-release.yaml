@@ -46,7 +46,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - host: blocky.${DOMAIN_0}
+          - blocky.${DOMAIN_0}
     blocking:
       whitelist:
         - name: customList
