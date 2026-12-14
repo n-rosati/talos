@@ -29,5 +29,3 @@ spec:
   values:
     timezone: America/Toronto
     verbose: false
-    # podSecurityContext:
-    #   runAsNonRoot: false
