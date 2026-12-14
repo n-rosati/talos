@@ -42,6 +42,7 @@ spec:
             enabled: true
             auth:
               type: "authelia"
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
     ingress:
       main:
