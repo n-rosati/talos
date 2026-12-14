@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - jellyfin/ks.yaml
   - tdarr/ks.yaml
-  # - ytzero/ks.yaml
+  - ytzero/ks.yaml
