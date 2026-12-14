@@ -22,38 +22,43 @@ spec:
     remediation:
       retries: 3
   values:
-    ingress:
+    route:
       enabled: true
-      annotations:
-        cert-manager.io/cluster-issuer: le-prod
-        cert-manager.io/private-key-rotation-policy: Always
-        # Adds auth
-        nginx.ingress.kubernetes.io/auth-method: "GET"
-        nginx.ingress.kubernetes.io/auth-url: "http://${AUTHELIA_INTERNAL_DNS}/api/verify"
-        nginx.ingress.kubernetes.io/auth-signin: "https://auth.${DOMAIN_0}?rm=$request_method"
-        nginx.ingress.kubernetes.io/auth-response-headers: "Remote-User,Remote-Name,Remote-Groups,Remote-Email"
-      ingressClassName: external
-      host: renovate.${DOMAIN_0}
-      tls:
-        - secretName: renovate-operator-tls-0
-          hosts:
-            - renovate.${DOMAIN_0}
+      hostnames:
+        - renovate.${DOMAIN_0}
+      parentRefs:
+        - name: envoy-external
+          namespace: envoy-gateway
     webhook:
       enabled: true
-      ingress:
+      route:
         enabled: true
-        annotations:
-          cert-manager.io/cluster-issuer: le-prod
-          cert-manager.io/private-key-rotation-policy: Always
-        ingressClassName: external
-        host: renovate-webhook.${DOMAIN_0}
-        tls:
-          - secretName: renovate-operator-webhook-tls-0
-            hosts:
-              - renovate-webhook.${DOMAIN_0}
+        hostnames:
+          - renovate-webhook.${DOMAIN_0}
+        parentRefs:
+          - name: envoy-external
+            namespace: envoy-gateway
     metrics:
       enabled: true
       serviceMonitor:
         enabled: true
       dashboard:
         enabled: true
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: renovate-operator-authelia
+  namespace: renovate-operator
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: renovate-operator
+  extAuth:
+    http:
+      backendRefs:
+        - name: authelia
+          namespace: authelia
+          port: 80
+      path: /api/authz/ext-authz/
