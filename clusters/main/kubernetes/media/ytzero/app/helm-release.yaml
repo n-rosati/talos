@@ -108,11 +108,11 @@ spec:
                   path: /api/health
               env:
                 APP_URL: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
-                DATABASE_URL:
-                  secretKeyRef:
-                    expandObjectName: false
-                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
-                    key: urlnossl
+                # DATABASE_URL:
+                #   secretKeyRef:
+                #     expandObjectName: false
+                #     name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                #     key: urlnossl
                 YTZERO_BACKGROUND_TASKS: 1
                 YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}
     dependencies:
