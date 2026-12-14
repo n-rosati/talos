@@ -34,16 +34,14 @@ spec:
         encrKey: ${BACKUP_ENCRYPTION_KEY}
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
-    ingress:
+    envoy:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
           - host: lounge.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
           homepage:
             enabled: true
             name: The Lounge
