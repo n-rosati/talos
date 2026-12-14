@@ -27,18 +27,20 @@ spec:
     image:
       repository: ghcr.io/starosdev/scrutiny
       tag: 1.81.0@sha256:b9aa6b0c74eba00fc67ad59af0408d95ef61365afca10fd5b66955f5750bcfec
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: internal
-        hosts:
-          - host: scrutinykube.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - scrutinykube.${DOMAIN_0}
         integrations:
-          certManager:
+          envoy:
             enabled: true
-            certificateIssuer: le-prod
-          nginx:
-            enabled: true
+            auth:
+              type: authelia
+              forwardClientIP: true
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
           homepage:
             enabled: true
             name: Scrutiny
