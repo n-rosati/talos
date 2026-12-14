@@ -108,31 +108,5 @@ spec:
                   path: /api/health
               env:
                 APP_URL: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
-                # DATABASE_URL:
-                #   secretKeyRef:
-                #     expandObjectName: false
-                #     name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
-                #     key: urlnossl
                 YTZERO_BACKGROUND_TASKS: 1
                 YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}
-    dependencies:
-      postgresql:
-        enabled: true
-        depconfig:
-          postgresqlDatabase: ytzero
-          postgresqlUsername: ytzero
-          password: ${YTZERO_DB_PASSWORD}
-        operator:
-          mode: standalone
-          backups:
-            enabled: true
-            revision: "1"
-            credentials: home-s3
-          recovery:
-            revision: "1"
-            credentials: home-s3
-          monitoring:
-            enablePodMonitor: true
-          cluster:
-            instances: 1
-            singleNode: true
