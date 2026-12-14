@@ -7,7 +7,7 @@ spec:
   interval: 10m
   path: clusters/main/kubernetes/core/lldap/app
   prune: true
+  wait: true
   sourceRef:
     kind: GitRepository
     name: cluster
-
