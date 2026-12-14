@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: envoy-gateway
+  namespace: envoy-gateway
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: envoy-gateway
+    namespace: flux-system
+  values:
+    global:
+      imageRegistry: mirror.gcr.io
+    config:
+      envoyGateway:
+        # Backend API: external services (TrueNAS, FritzBox, ...) as route backends, with TLS to them
+        extensionApis:
+          enableBackend: true
+          # EnvoyPatchPolicy: settings Envoy Gateway doesn't expose (compression-patch.yaml)
+          enableEnvoyPatchPolicy: true
+          # Lua EnvoyExtensionPolicy: client-ip in envoy.yaml (off by default)
+          enableLua: true
+        # xDS listener names by port (tcp-443, udp-443) instead of after the first listener on the
+        # port, which is some ListenerSet's: keeps the names compression-patch.yaml targets stable.
+        # Planned to become the default (https://github.com/envoyproxy/gateway/issues/6534).
+        runtimeFlags:
+          enabled:
+            - XDSNameSchemeV2
+        provider:
+          type: Kubernetes
+          kubernetes:
+            deploy:
+              type: GatewayNamespace
