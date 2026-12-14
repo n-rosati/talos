@@ -69,7 +69,7 @@ spec:
             enabled: true
             name: YTZero
             description: Simple YouTube front end
-            icon: https://github.com/Pelski/ytzero/blob/main/docs/assets/icon.svg
+            icon: https://github.com/Pelski/ytzero/raw/refs/heads/main/docs/assets/icon.svg
             group: Media
             href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
             widget:
