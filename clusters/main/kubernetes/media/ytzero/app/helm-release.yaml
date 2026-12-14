@@ -25,6 +25,7 @@ spec:
       retries: 3
   values:
     release_name: ytzero
+    TZ: America/Toronto
     global:
       stopAll: false
     image:
