@@ -74,7 +74,7 @@ spec:
             description: Open source inventory management system for electronics components
             icon: part-db
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: true
               type: customapi

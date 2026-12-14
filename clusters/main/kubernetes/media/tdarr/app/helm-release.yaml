@@ -53,7 +53,7 @@ spec:
             description: Media transcoding automation
             icon: tdarr
             group: Media
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: true
               type: tdarr

@@ -75,7 +75,7 @@ spec:
             description: Metrics dashboard
             icon: grafana
             group: Observability
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               custom:
                 version: "2"

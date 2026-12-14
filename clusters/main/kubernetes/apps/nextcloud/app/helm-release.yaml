@@ -49,7 +49,7 @@ spec:
             description: Private cloud
             icon: nextcloud
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: true
               custom:

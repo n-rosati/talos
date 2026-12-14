@@ -49,13 +49,13 @@ spec:
             description: HTTP-based pub-sub notification service
             icon: ntfy
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: true
               type: ntfy
               custom:
                 key: ${NTFY_ACCESS_TOKEN}
-                url: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+                url: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
                 topic: notes
                 fields: '["lastReceived"]'
     persistence:
@@ -68,7 +68,7 @@ spec:
           containers:
             main:
               env:
-                NTFY_BASE_URL: "https://{{ ( index .Values.ingress.main.hosts 0 ).host }}"
+                NTFY_BASE_URL: "https://{{ ( index .Values.route.main.hostnames 0 ).host }}"
                 NTFY_BEHIND_PROXY: "true"
                 NTFY_DATABASE_URL:
                   secretKeyRef:
