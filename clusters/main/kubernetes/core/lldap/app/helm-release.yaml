@@ -40,22 +40,20 @@ spec:
         integrations:
           metallb:
             enabled: true
-    ingress:
+    envoy:
       main:
         enabled: true
-        ingressClassName: internal
-        hosts:
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
           - host: lldap.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: LLDAP
