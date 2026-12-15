@@ -35,7 +35,8 @@ spec:
           - Include @owasp_crs/*.conf 
           - 'SecAction "id:1013,phase:5,pass,nolog,setvar:tx.blocking_anomaly_score=%{tx.blocking_inbound_anomaly_score}"'
           - 'SecAction "id:1014,phase:5,pass,nolog,setvar:tx.blocking_anomaly_score=+%{tx.blocking_outbound_anomaly_score}"'
-          - 'SecRule TX:blocking_anomaly_score "@rx ^[0-9]+$" "id:1015,phase:5,pass,log,msg:\"split blocking score: %{MATCHED_VAR}\""'          - 'SecRule TX:blocking_anomaly_score "@rx ^[0-9]+$" "id:1010,phase:5,pass,log,msg:\"blocking combined: %{MATCHED_VAR}\""'
+          - 'SecRule TX:blocking_anomaly_score "@rx ^[0-9]+$" "id:1015,phase:5,pass,log,msg:\"split blocking score: %{MATCHED_VAR}\""'          
+          - 'SecRule TX:blocking_anomaly_score "@rx ^[0-9]+$" "id:1010,phase:5,pass,log,msg:\"blocking combined: %{MATCHED_VAR}\""'
           - 'SecRule TX:detection_anomaly_score "@rx ^[0-9]+$" "id:1011,phase:5,pass,log,msg:\"detection combined: %{MATCHED_VAR}\""'
           - 'SecRule TX:anomaly_score "@rx ^[0-9]+$" "id:1012,phase:5,pass,log,msg:\"total combined: %{MATCHED_VAR}\""'
 
