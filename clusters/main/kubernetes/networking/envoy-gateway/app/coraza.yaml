@@ -33,26 +33,19 @@ spec:
           - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
           - SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
           - Include @owasp_crs/*.conf 
-          # Temporarily disable the original rule we're investigating
-          - SecRuleRemoveById 980099
+          
+          - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
+          - SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
 
-          # Test blocking score
-          - 'SecAction "id:1013,phase:5,pass,nolog,setvar:tx.blocking_anomaly_score=%{tx.blocking_inbound_anomaly_score}"'
-          - 'SecAction "id:1014,phase:5,pass,nolog,setvar:tx.blocking_anomaly_score=+%{tx.blocking_outbound_anomaly_score}"'
-          - 'SecRule TX:blocking_anomaly_score "@rx ^[0-9]+$" "id:1015,phase:5,pass,log,msg:\"split blocking score: %{MATCHED_VAR}\""'
+          - Include @owasp_crs/*.conf
 
-          # Test detection score
-          - 'SecAction "id:1016,phase:5,pass,nolog,setvar:tx.detection_anomaly_score=%{tx.detection_inbound_anomaly_score}"'
-          - 'SecAction "id:1017,phase:5,pass,nolog,setvar:tx.detection_anomaly_score=+%{tx.detection_outbound_anomaly_score}"'
-          - 'SecRule TX:detection_anomaly_score "@rx ^[0-9]+$" "id:1020,phase:5,pass,log,msg:\"split detection score: %{MATCHED_VAR}\""'
-
-          # Test total score
-          - 'SecAction "id:1018,phase:5,pass,nolog,setvar:tx.anomaly_score=%{tx.blocking_inbound_anomaly_score}"'
-          - 'SecAction "id:1019,phase:5,pass,nolog,setvar:tx.anomaly_score=+%{tx.blocking_outbound_anomaly_score}"'
-          - 'SecRule TX:anomaly_score "@rx ^[0-9]+$" "id:1021,phase:5,pass,log,msg:\"split total score: %{MATCHED_VAR}\""'
-
+          # Test addition using literal values
           - 'SecAction "id:1022,phase:5,pass,nolog,setvar:tx.test_source=5,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.test_source}"'
           - 'SecRule TX:test_score "@eq 5" "id:1023,phase:5,pass,log,msg:\"isolated addition: %{MATCHED_VAR}\""'
+
+          # Test addition using the CRS outbound score
+          - 'SecAction "id:1024,phase:5,pass,nolog,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.blocking_outbound_anomaly_score}"'
+          - 'SecRule TX:test_score "@rx ^[0-9]+$" "id:1025,phase:5,pass,log,msg:\"CRS variable addition: %{MATCHED_VAR}\""'
 
 # -----------------------------------------------------------------------------------
 # OPTIONAL: switch the WAF off for one route (big uploads, or an app the Core Rule Set
