@@ -34,21 +34,6 @@ spec:
           - SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
           - Include @owasp_crs/*.conf 
 
-          - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
-          - SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
-
-          - Include @owasp_crs/*.conf
-
-          # Test literal addition
-          - 'SecAction "id:1022,phase:5,pass,nolog,setvar:tx.test_source=5,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.test_source}"'
-          - 'SecRule TX:test_score "@eq 5" "id:1023,phase:5,pass,log,msg:\"isolated addition: %{MATCHED_VAR}\""'
-
-          # Test addition using CRS outbound score
-          - 'SecAction "id:1024,phase:5,pass,nolog,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.blocking_outbound_anomaly_score}"'
-
-          # Log the resulting value regardless of its contents
-          - 'SecRule REQUEST_URI "@rx .*" "id:1026,phase:5,pass,log,msg:\"CRS outbound score test value: %{TX.test_score}\""'
-
 # -----------------------------------------------------------------------------------
 # OPTIONAL: switch the WAF off for one route (big uploads, or an app the Core Rule Set
 # keeps false-positiving on). A policy attached to an HTTPRoute takes precedence over the
