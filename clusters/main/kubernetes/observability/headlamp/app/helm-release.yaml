@@ -106,9 +106,25 @@ spec:
       kind: HTTPRoute
       name: headlamp
   extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - accept
+      - sec-fetch-mode
+      - sec-fetch-dest
+      - x-requested-with
+      - cookie
+      - authorization
+      - proxy-authorization
+      - x-forwarded-proto
+      - x-forwarded-for
     http:
       backendRefs:
         - name: authelia
           namespace: authelia
-          port: 80
+          port: 9091
       path: /api/authz/ext-authz/
+      headersToBackend:
+        - Remote-User
+        - Remote-Groups
+        - Remote-Email
+        - Remote-Name
