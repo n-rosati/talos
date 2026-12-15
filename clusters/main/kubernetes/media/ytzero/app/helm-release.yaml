@@ -69,7 +69,7 @@ spec:
             description: Simple YouTube front end
             icon: https://github.com/Pelski/ytzero/raw/refs/heads/main/docs/assets/icon.svg
             group: Media
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     persistence:
@@ -106,6 +106,6 @@ spec:
                   type: http
                   path: /api/health
               env:
-                APP_URL: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+                APP_URL: https://{{ ( index .Values.route.main.hostnames 0 ) }}
                 YTZERO_BACKGROUND_TASKS: 1
                 YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}

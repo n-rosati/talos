@@ -65,7 +65,7 @@ spec:
             description: Monitor git repository releases with email notifications
             icon: https://raw.githubusercontent.com/iamspido/github-release-monitor/refs/heads/main/src/app/icon.svg
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget: 
               enabled: false
     persistence:
@@ -89,7 +89,7 @@ spec:
               env:
                 AUTHENTICATION_METHOD: "External"
                 BETTER_AUTH_SECRET: ${GRM_BETTER_AUTH_SECRET}
-                BETTER_AUTH_URL: "https://{{ ( index .Values.route.main.hostnames 0 ).host }}"
+                BETTER_AUTH_URL: "https://{{ ( index .Values.route.main.hostnames 0 ) }}"
                 AUTH_SETUP_TOKEN: ${GRM_SETUP_TOKEN}
                 GITHUB_ACCESS_TOKEN: ${GRM_GITHUB_ACCESS_TOKEN}
                 MAIL_HOST: ${SMTP_SERVER}

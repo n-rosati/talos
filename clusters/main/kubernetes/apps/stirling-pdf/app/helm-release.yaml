@@ -46,7 +46,7 @@ spec:
             description: Web application to perform various operations on PDF files
             icon: stirling-pdf
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     workload:

@@ -54,7 +54,7 @@ spec:
             description: Bitwarden compatible server
             icon: vaultwarden
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     vaultwarden:

@@ -46,7 +46,7 @@ spec:
             description: RSS feed aggregator
             icon: freshrss
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     persistence:
