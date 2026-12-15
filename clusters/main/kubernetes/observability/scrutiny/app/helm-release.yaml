@@ -47,6 +47,6 @@ spec:
             description: Disk SMART monitoring
             icon: scrutiny
             group: Observability
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: true

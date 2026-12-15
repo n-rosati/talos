@@ -60,7 +60,7 @@ spec:
             description: Lightweight LDAP server
             icon: lldap
             group: Infrastructure
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     persistence:

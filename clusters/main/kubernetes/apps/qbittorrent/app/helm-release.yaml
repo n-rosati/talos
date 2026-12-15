@@ -68,7 +68,7 @@ spec:
             description: Lightweight torrent client
             icon: qbittorrent
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: true
               type: qbittorrent

@@ -52,7 +52,7 @@ spec:
             description: Admin tools for PostgreSQL databases
             icon: pgadmin
             group: Apps
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: false
     persistence:

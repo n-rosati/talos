@@ -57,7 +57,7 @@ spec:
             description: Connect microcontrollers with home automation systems
             icon: esphome
             group: Infrastructure
-            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
             widget:
               enabled: true
               type: esphome
