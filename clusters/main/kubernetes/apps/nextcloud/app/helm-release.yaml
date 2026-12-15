@@ -119,7 +119,7 @@ spec:
         initialAdminPassword: ${NEXTCLOUD_ADMIN_PASSWORD}
       general:
         default_phone_region: CA
-        accessIP: ${NGINX_EXTERNAL_IP}
+        accessIP: ${ENVOY_EXTERNAL_IP}
       logging:
         log_date_format: Y-m-d H:i:s
       php:
