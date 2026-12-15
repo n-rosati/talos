@@ -98,7 +98,7 @@ spec:
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
-  name: headlamp-authelia
+  name: headlamp
   namespace: headlamp
 spec:
   targetRefs:
@@ -119,9 +119,12 @@ spec:
       - x-forwarded-for
     http:
       backendRefs:
-        - name: authelia
+        - group: ''
+          kind: Service
+          name: authelia
           namespace: authelia
           port: 9091
+          weight: 1
       path: /api/authz/ext-authz/
       headersToBackend:
         - Remote-User
