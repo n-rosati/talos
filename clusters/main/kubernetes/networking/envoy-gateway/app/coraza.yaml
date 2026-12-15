@@ -26,12 +26,12 @@ spec:
       config:
         directives:
           #- SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
-          - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
           - Include @coraza.conf
           - SecRuleEngine On
           # - SecRuleEngine DetectionOnly
           - SecResponseBodyAccess Off
           - Include @crs-setup.conf
+          - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
           - Include @owasp_crs/*.conf
 
 # -----------------------------------------------------------------------------------
