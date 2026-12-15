@@ -14,6 +14,12 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 1
+        pod:
+          volumes:
+            - name: dynamic-modules
+              image:
+                reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.6.0-dev
+                pullPolicy: IfNotPresent
         container:
           imageRepository: mirror.gcr.io/envoyproxy/envoy
           resources:
@@ -21,15 +27,59 @@ spec:
               cpu: 100m
             limits:
               memory: 1Gi
+          env:
+            - name: GODEBUG
+              value: "cgocheck=0"
+          volumeMounts:
+            - name: dynamic-modules
+              mountPath: /etc/envoy/dynamic-modules
+              readOnly: true
       envoyService:
         externalTrafficPolicy: Local
+
+  dynamicModules:
+    - name: composer
+      source:
+        type: Local
+        local:
+          path: /etc/envoy/dynamic-modules/libcomposer.so
+      doNotClose: true
+      loadGlobally: false
   shutdown:
     drainTimeout: 180s
+  # filterOrder:
+  #   - name: envoy.filters.http.local_ratelimit
+  #     before: envoy.filters.http.ext_authz
+  #   - name: envoy.filters.http.dynamic_modules
+  #     before: envoy.filters.http.ext_authz
   telemetry:
     metrics:
       prometheus:
         compression:
           type: Zstd
+    accessLog:
+      settings:
+        - format:
+            type: JSON
+            json:
+              start_time: "%START_TIME%"
+              method: "%REQ(:METHOD)%"
+              x-envoy-origin-path: "%REQ(X-ENVOY-ORIGINAL-PATH?:PATH)%"
+              protocol: "%PROTOCOL%"
+              response_code: "%RESPONSE_CODE%"
+              response_flags: "%RESPONSE_FLAGS%"
+              bytes_received: "%BYTES_RECEIVED%"
+              bytes_sent: "%BYTES_SENT%"
+              duration: "%DURATION%"
+              x-forwarded-for: "%REQ(X-FORWARDED-FOR)%"
+              user-agent: "%REQ(USER-AGENT)%"
+              x-request-id: "%REQ(X-REQUEST-ID)%"
+              ":authority": "%REQ(:AUTHORITY)%"
+              downstream_remote_address: "%DOWNSTREAM_REMOTE_ADDRESS%"
+          sinks:
+            - type: File
+              file:
+                path: /dev/stdout
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/gatewayclass_v1.json
 apiVersion: gateway.networking.k8s.io/v1
