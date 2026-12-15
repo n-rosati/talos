@@ -1,0 +1,57 @@
+# Coraza WAF (ModSecurity-compatible) with the OWASP Core Rule Set, running inside Envoy.
+#
+# Starts in DetectionOnly: rules are evaluated and matches are logged, nothing is blocked.
+# Watch the Envoy pod logs for a week or so, deal with false positives, then change
+#   SecRuleEngine DetectionOnly   ->   SecRuleEngine On
+#
+# Test (should be flagged, and answered 403 once the engine is On):
+#   curl "https://your-site/?id=1'+OR+'1'%3D'1"
+#
+# Careful: if a directive is invalid, Envoy rejects the whole listener update. Try changes
+# on a test Gateway first, and check `kubectl -n envoy-gateway-system logs <envoy pod>`
+# for "Failed to create WAF from directives" after editing.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: coraza-waf
+  namespace: envoy-gateway
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy
+  dynamicModule:
+    - name: composer
+      filterName: coraza-waf
+      config:
+        directives:
+          - Include @coraza.conf
+          - SecRuleEngine DetectionOnly
+          - SecResponseBodyAccess Off
+          - Include @crs-setup.conf
+          - Include @owasp_crs/*.conf
+
+# -----------------------------------------------------------------------------------
+# OPTIONAL: switch the WAF off for one route (big uploads, or an app the Core Rule Set
+# keeps false-positiving on). A policy attached to an HTTPRoute takes precedence over the
+# Gateway-level one. Once the engine is On, request bodies above the limits in
+# @coraza.conf (SecRequestBodyLimit) are rejected with 413, so upload-heavy apps
+# (photos, backups, file sync) are the usual candidates.
+#
+# apiVersion: gateway.envoyproxy.io/v1alpha1
+# kind: EnvoyExtensionPolicy
+# metadata:
+#   name: coraza-off
+#   namespace: my-apps
+# spec:
+#   targetRefs:
+#     - group: gateway.networking.k8s.io
+#       kind: HTTPRoute
+#       name: my-upload-heavy-app
+#   dynamicModule:
+#     - name: composer
+#       filterName: coraza-waf
+#       config:
+#         directives:
+#           - Include @coraza.conf
+#           - SecRuleEngine Off

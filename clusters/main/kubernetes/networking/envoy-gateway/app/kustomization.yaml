@@ -4,5 +4,6 @@ resources:
   - namespace.yaml
   - envoy.yaml
   - patch-compression.yaml
-  # - monitoring.yaml
   - helm-release.yaml
+  - coraza.yaml
+
