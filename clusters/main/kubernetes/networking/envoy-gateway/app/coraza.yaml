@@ -26,7 +26,8 @@ spec:
       config:
         directives:
           - Include @coraza.conf
-          - SecRuleEngine DetectionOnly
+          - SecRuleEngine On
+          # - SecRuleEngine DetectionOnly
           - SecResponseBodyAccess Off
           - Include @crs-setup.conf
           - Include @owasp_crs/*.conf
