@@ -26,29 +26,27 @@ spec:
     release_name: stirling-pdf
     global:
       stopAll: false
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: pdf.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - pdf.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: Stirling PDF
             description: Web application to perform various operations on PDF files
             icon: stirling-pdf
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: false
     workload:

@@ -49,29 +49,27 @@ spec:
             port: 3001
             protocol: http
             targetPort: 3001
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: ytzero.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - ytzero.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: false
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: YTZero
             description: Simple YouTube front end
             icon: https://github.com/Pelski/ytzero/raw/refs/heads/main/docs/assets/icon.svg
             group: Media
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: false
     persistence:
@@ -108,6 +106,6 @@ spec:
                   type: http
                   path: /api/health
               env:
-                APP_URL: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+                APP_URL: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
                 YTZERO_BACKGROUND_TASKS: 1
                 YTZERO_TRUSTED_PROXIES: ${PODNET},${SVCNET}

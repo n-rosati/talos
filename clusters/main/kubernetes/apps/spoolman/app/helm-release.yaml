@@ -40,29 +40,27 @@ spec:
         integrations:
           metallb:
             enabled: true
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: spoolman.${DOMAIN_0}
+        gateway: envoy-internal
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - spoolman.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: Spoolman
             description: Inventory for 3D-printer filament
             icon: spoolman
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: true
               type: spoolman

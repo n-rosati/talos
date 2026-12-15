@@ -33,54 +33,44 @@ spec:
         encrKey: ${BACKUP_ENCRYPTION_KEY}
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: rcon.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - rcon.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: RCON Web Admin
             description: Web console for RCON compatible games
             icon: https://raw.githubusercontent.com/rcon-web-admin/rcon-web-admin/refs/heads/master/public/images/logo.png
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               enabled: false
       websocketaccess:
         enabled: true
-        ingressClassName: external
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - rcon-ws.${DOMAIN_0}
         targetSelector:
           websocketaccess: websocketaccess
-        hosts:
-          - host: rcon-ws.${DOMAIN_0}
-            paths:
-              - path: /
-                pathType: Prefix
-                overrideService:
-                  name: websocketaccess
-                  port: 4327
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
     persistence:
       db:
         volsync:

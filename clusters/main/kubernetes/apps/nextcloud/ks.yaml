@@ -12,3 +12,4 @@ spec:
     name: cluster
   dependsOn:
     - name: lldap
+    - name: envoy-gateway

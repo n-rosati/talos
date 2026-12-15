@@ -40,18 +40,13 @@ spec:
         integrations:
           metallb:
             enabled: true
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: internal
-        hosts:
-          - host: blocky.${DOMAIN_0}
-            paths:
-              - path: /
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
+        gateway: envoy-internal
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - blocky.${DOMAIN_0}
     blocking:
       whitelist:
         - name: customList
@@ -65,12 +60,12 @@ spec:
           lists:
             - https://raw.githubusercontent.com/n-rosati/talos/refs/heads/main/clusters/main/kubernetes/core/blocky/app/denylist.txt
             # see https://github.com/hagezi/dns-blocklists
-            - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/multi.txt
+            # - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/multi.txt
       clientGroupsBlock:
         - name: default
           groups:
-            # - default
-            # - default-ads
+            - default
+            - default-ads
             # - default-tracking
             # - default-malicious
             # - default-suspicious

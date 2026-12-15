@@ -36,7 +36,7 @@ spec:
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames:
-          - homepage2.${DOMAIN_0}
+          - homepage.${DOMAIN_0}
         integrations:
           envoy: 
             enabled: true
@@ -44,22 +44,6 @@ spec:
               type: "authelia"
               forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-    ingress:
-      main:
-        enabled: true
-        ingressClassName: external
-        hosts:
-          - host: homepage.${DOMAIN_0}
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
-            enabled: true
-            auth:
-              type: authelia
-              internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
     persistence:
       config:
         volsync:
@@ -76,22 +60,20 @@ spec:
           containers:
             main:
               env:
-                HOMEPAGE_ALLOWED_HOSTS: homepage.${DOMAIN_0},homepage2.${DOMAIN_0}
+                HOMEPAGE_ALLOWED_HOSTS: homepage.${DOMAIN_0}
     addons:
       codeserver:
         enabled: true
-        ingress:
+        route:
           enabled: true
-          ingressClassName: external
-          hosts:
-            - host: edit-homepage.${DOMAIN_0}
+          gateway: envoy-internal
+          gatewayNamespace: envoy-gateway
+          hostnames:
+            - edit-homepage.${DOMAIN_0}
           integrations:
-            certManager:
-              enabled: true
-              certificateIssuer: le-prod
-            nginx:
+            envoy: 
               enabled: true
               auth:
-                type: authelia
+                type: "authelia"
+                forwardClientIP: true
                 internalHost: ${AUTHELIA_INTERNAL_DNS}
-                externalHost: ${AUTHELIA_EXTERNAL_DNS}

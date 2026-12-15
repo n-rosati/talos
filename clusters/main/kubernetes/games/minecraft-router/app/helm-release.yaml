@@ -25,21 +25,18 @@ spec:
     TZ: America/Toronto
     global:
       stopAll: false
-    ingress:
+    route:
       main:
         enabled: false
-        ingressClassName: external
-        hosts:
-          - host: jan.${DOMAIN_0}
-          - host: jan2.${DOMAIN_0}
-          - host: statech-industry.${DOMAIN_0}
-          - host: ftb-skies-2.${DOMAIN_0}
-          - host: monifactory.${DOMAIN_0}
-          - host: nomifactory.${DOMAIN_0}
-        integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - jan.${DOMAIN_0}
+          - jan2.${DOMAIN_0}
+          - statech-industry.${DOMAIN_0}
+          - ftb-skies-2.${DOMAIN_0}
+          - monifactory.${DOMAIN_0}
+          - nomifactory.${DOMAIN_0}
     service:
       main:
         type: LoadBalancer

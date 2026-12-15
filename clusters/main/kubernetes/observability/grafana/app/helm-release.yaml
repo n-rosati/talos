@@ -55,29 +55,27 @@ spec:
     #             GF_AUTH_GENERIC_OAUTH_GROUPS_ATTRIBUTE_PATH: groups
     #             GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: name
     #             GF_AUTH_GENERIC_OAUTH_USE_PKCE: true
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: grafana.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - grafana.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: Grafana
             description: Metrics dashboard
             icon: grafana
             group: Observability
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget:
               custom:
                 version: "2"

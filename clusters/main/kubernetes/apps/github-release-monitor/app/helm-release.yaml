@@ -45,29 +45,27 @@ spec:
             port: 3000
             protocol: http
             targetPort: 3000
-    ingress:
+    route:
       main:
         enabled: true
-        ingressClassName: external
-        hosts:
-          - host: grm.${DOMAIN_0}
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - grm.${DOMAIN_0}
         integrations:
-          certManager:
-            enabled: true
-            certificateIssuer: le-prod
-          nginx:
+          envoy:
             enabled: true
             auth:
               type: authelia
+              forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
-              externalHost: ${AUTHELIA_EXTERNAL_DNS}
           homepage:
             enabled: true
             name: GitHub Release Monitor
             description: Monitor git repository releases with email notifications
             icon: https://raw.githubusercontent.com/iamspido/github-release-monitor/refs/heads/main/src/app/icon.svg
             group: Apps
-            href: https://{{ ( index .Values.ingress.main.hosts 0 ).host }}
+            href: https://{{ ( index .Values.route.main.hostnames 0 ).host }}
             widget: 
               enabled: false
     persistence:
@@ -91,7 +89,7 @@ spec:
               env:
                 AUTHENTICATION_METHOD: "External"
                 BETTER_AUTH_SECRET: ${GRM_BETTER_AUTH_SECRET}
-                BETTER_AUTH_URL: "https://{{ ( index .Values.ingress.main.hosts 0 ).host }}"
+                BETTER_AUTH_URL: "https://{{ ( index .Values.route.main.hostnames 0 ).host }}"
                 AUTH_SETUP_TOKEN: ${GRM_SETUP_TOKEN}
                 GITHUB_ACCESS_TOKEN: ${GRM_GITHUB_ACCESS_TOKEN}
                 MAIL_HOST: ${SMTP_SERVER}
