@@ -51,6 +51,9 @@ spec:
           - 'SecAction "id:1019,phase:5,pass,nolog,setvar:tx.anomaly_score=+%{tx.blocking_outbound_anomaly_score}"'
           - 'SecRule TX:anomaly_score "@rx ^[0-9]+$" "id:1021,phase:5,pass,log,msg:\"split total score: %{MATCHED_VAR}\""'
 
+          - 'SecAction "id:1022,phase:5,pass,nolog,setvar:tx.test_source=5,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.test_source}"'
+          - 'SecRule TX:test_score "@eq 5" "id:1023,phase:5,pass,log,msg:\"isolated addition: %{MATCHED_VAR}\""'
+
 # -----------------------------------------------------------------------------------
 # OPTIONAL: switch the WAF off for one route (big uploads, or an app the Core Rule Set
 # keeps false-positiving on). A policy attached to an HTTPRoute takes precedence over the
