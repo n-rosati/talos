@@ -46,7 +46,7 @@ spec:
       doNotClose: true
       loadGlobally: false
   shutdown:
-    drainTimeout: 180s
+    drainTimeout: 45s
   # filterOrder:
   #   - name: envoy.filters.http.local_ratelimit
   #     before: envoy.filters.http.ext_authz
