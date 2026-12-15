@@ -33,8 +33,8 @@ spec:
           - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
           - SecRule REQUEST_HEADERS:Host "@streq headlamp.nicholasrosati.ca" "id:1001,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
           - Include @owasp_crs/*.conf
-          - 'SecAction "id:1007,phase:5,pass,nolog,setvar:tx.test_source=5,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.test_source}"'
-          - 'SecRule TX:test_score "@eq 5" "id:1008,phase:5,pass,log,msg:\"setvar test passed: %{MATCHED_VAR}\""'
+          - 'SecAction "id:1007,phase:5,pass,nolog,setvar:tx.test_score=0,setvar:tx.test_score=+%{tx.blocking_outbound_anomaly_score}"'
+          - 'SecRule TX:test_score "@rx ^[0-9]+$" "id:1008,phase:5,pass,log,msg:\"actual outbound score: %{MATCHED_VAR}\""'
 
 # -----------------------------------------------------------------------------------
 # OPTIONAL: switch the WAF off for one route (big uploads, or an app the Core Rule Set
