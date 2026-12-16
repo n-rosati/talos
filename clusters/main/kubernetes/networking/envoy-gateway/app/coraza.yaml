@@ -26,8 +26,8 @@ spec:
       config:
         directives:
           - Include @coraza.conf
-          - SecRuleEngine DetectionOnly
-          # - SecRuleEngine On
+          # - SecRuleEngine DetectionOnly
+          - SecRuleEngine On
           - SecResponseBodyAccess Off
           - Include @crs-setup.conf
           - SecAction "id:1002,phase:1,pass,nolog,setvar:tx.allowed_methods=GET HEAD POST OPTIONS PUT PATCH DELETE"
