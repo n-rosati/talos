@@ -27,7 +27,7 @@ spec:
     image:
       repository: ghcr.io/iamspido/github-release-monitor
       pullPolicy: IfNotPresent
-      tag: v2.6.1@sha256:f7897b561bde4ab433da2d019c30802ffca484d0304c897b2a7f936bdbd4f55a
+      tag: 2.6.2@sha256:b9affdef5caa93a46c040523c1013b14ebce5239b3141b578bee1cb20f1e8ee3
     credentials:
       home-s3:
         type: s3
