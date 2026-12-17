@@ -8,3 +8,4 @@ resources:
   - lldap/ks.yaml
   - authelia/ks.yaml
   - k8tz/ks.yaml
+  - kubescape/ks.yaml
