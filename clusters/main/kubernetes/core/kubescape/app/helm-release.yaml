@@ -7,7 +7,7 @@ spec:
   interval: 2m
   chart:
     spec:
-      chart: kubescape
+      chart: kubescape-operator
       version: 1.42.6
       sourceRef:
         kind: HelmRepository
