@@ -24,3 +24,8 @@ spec:
     fullnameOverride: reloader
     reloader:
       autoReloadAll: true
+      reloadStrategy: annotations
+      logLevel: debug
+      podMonitor:
+        enabled: true
+      
