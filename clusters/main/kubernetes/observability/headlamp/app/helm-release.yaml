@@ -88,6 +88,10 @@ spec:
             source: https://artifacthub.io/packages/headlamp/headlamp-metallb-plugin/headlamp-metallb-plugin
             # renovate: datasource=github-releases depName=YotamKorah/headlamp-metallb-plugin
             version: 0.5.1
+          - name: kubescape
+            source: https://artifacthub.io/packages/headlamp/kubescape-headlamp-plugin/headlamp_kubescape
+            # renovate: datasource=github-releases depName=kubescape/headlamp-plugin
+            version: 0.11.2
     service:
       type: LoadBalancer
       loadBalancerIP: ${HEADLAMP_IP}
