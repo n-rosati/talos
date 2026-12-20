@@ -31,7 +31,7 @@ spec:
     image:
       repository: ghcr.io/pelski/ytzero
       pullPolicy: IfNotPresent
-      tag: 2026.12.10
+      tag: 2026.12.11
     credentials:
       home-s3:
         type: s3
