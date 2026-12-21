@@ -200,10 +200,10 @@ spec:
           mode: recovery
           backups:
             enabled: true
-            revision: "6"
+            revision: "7"
             credentials: home-s3
           recovery:
-            revision: "5"
+            revision: "6"
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
