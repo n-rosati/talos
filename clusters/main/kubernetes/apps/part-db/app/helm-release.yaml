@@ -125,8 +125,8 @@ spec:
               args: 
                 - |
                   export DATABASE_URL="$DATABASE_URL&serverVersion=18.7"
-                  mkdir -p /run/php
-                  /usr/sbin/php-fpm8.4 && exec apache2-foreground
+                  echo "export DATABASE_URL=\"$DATABASE_URL\"" > /etc/profile.d/database-url.sh
+                  
               probes:
                 liveness:
                   enabled: false
