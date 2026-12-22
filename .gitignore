@@ -1,11 +1,19 @@
-age.agekey
-^clustertool.exe
-^clustertool*
-^clustertool
-*clustertool.exe
-clustertool.exe
-clustertool
+# Old
 sopssecret.yaml
 sopssecret*
 *sopssecret*
 mounts/
+
+# Clustertool
+/clustertool
+/clustertool.exe
+
+# Secrets
+age.agekey
+*.pub
+*.key
+*.decrypted~*.yaml
+
+# Kubernetes
+kubeconfig
+talosconfig
