@@ -167,13 +167,10 @@ spec:
           mode: recovery
           backups:
             enabled: true
-            revision: "3"
+            revision: "4"
             credentials: home-s3
           recovery:
-            revision: "2"
+            revision: "3"
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
-          cluster:
-            instances: 1
-            singleNode: true

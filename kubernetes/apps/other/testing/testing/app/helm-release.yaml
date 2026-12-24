@@ -109,8 +109,6 @@ spec:
         operator:
           mode: standalone
           cluster:
-            instances: 1
-            singleNode: true
             storage:
               size: 10Gi
               storageClass: nfs-csi

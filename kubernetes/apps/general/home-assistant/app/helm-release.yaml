@@ -72,18 +72,14 @@ spec:
           mode: recovery
           backups:
             enabled: true
-            revision: "4"
+            revision: "5"
             credentials: home-s3
             retentionPolicy: "14d"
           recovery:
-            revision: "3"
+            revision: "6"
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
-          cluster:
-            instances: 1
-            singleNode: true
-    
     addons:
       codeserver:
         enabled: true

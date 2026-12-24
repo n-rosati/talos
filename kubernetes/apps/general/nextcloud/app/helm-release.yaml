@@ -94,16 +94,13 @@ spec:
           mode: recovery
           backups:
             enabled: true
-            revision: "9"
+            revision: "10"
             credentials: home-s3
           recovery:
-            revision: "8"
+            revision: "9"
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
-          cluster:
-            instances: 1
-            singleNode: true
     nextcloud:
       collabora:
         enabled: true
