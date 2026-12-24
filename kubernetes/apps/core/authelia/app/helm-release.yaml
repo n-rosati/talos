@@ -65,7 +65,7 @@ spec:
             path: oidc-hmac-secret
     workload:
       main:
-        replicas: 1
+        replicas: 2
         podSpec:
           containers:
             main:
