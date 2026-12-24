@@ -12,7 +12,7 @@ spec:
     type: Kubernetes
     kubernetes:
       envoyDeployment:
-        replicas: 2  # Set to 2 if you are running in a multi-node cluster
+        replicas: 2
         pod:
           volumes:
             - name: dynamic-modules

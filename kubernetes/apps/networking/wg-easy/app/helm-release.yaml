@@ -13,10 +13,7 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  timeout: 5m
-  maxHistory: 3
   values:
-    TZ: America/Toronto
     global:
       stopAll: false
     credentials:

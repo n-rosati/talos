@@ -14,7 +14,6 @@ spec:
         name: home-ops-mirror
         namespace: flux-system
   values:
-
     initContainers:
       - # Generate kubeconfig file. Can be removed when https://github.com/kubernetes-sigs/headlamp/issues/1826 is resolved
         command:
@@ -34,7 +33,7 @@ spec:
             value: "6443"
           - name: KUBECONFIG
             value: /home/headlamp/.config/Headlamp/kubeconfigs/config
-        image: alpine/kubectl:1.37.3
+        image: alpine/kubectl:1.38.0
         name: create-kubeconfig
         securityContext:
           capabilities:
@@ -49,7 +48,6 @@ spec:
           - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
             name: kubeconfig
             readOnly: false
-  
     volumes:
       - name: kubeconfig
         emptyDir: {}
@@ -57,7 +55,6 @@ spec:
       - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
         name: kubeconfig
         readOnly: true
-
     config:
       watchPlugins: true
     pluginsManager:
@@ -67,20 +64,59 @@ spec:
           - name: flux
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
             # renovate: datasource=docker depName=ghcr.io/headlamp-k8s/headlamp-plugin-flux
-            version: 0.8.0
+            version: 0.7.0
           - name: cert-manager
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager
             # renovate: datasource=docker depName=ghcr.io/headlamp-k8s/headlamp-plugin-cert-manager
-            version: 0.1.1
-
+            version: 0.1.0
+          - name: metallb
+            source: https://artifacthub.io/packages/headlamp/headlamp-metallb-plugin/headlamp-metallb-plugin
+            # renovate: datasource=github-releases depName=YotamKorah/headlamp-metallb-plugin
+            version: 0.5.1
     service:
       type: LoadBalancer
       loadBalancerIP: ${HEADLAMP_IP}
-
-    # httpRoute:
-    #   enabled: true
-    #   parentRefs:
-    #     - name: envoy-internal
-    #       namespace: envoy-gateway
-    #   hostnames:
-    #     - headlamp.${DOMAIN_0}
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: envoy-internal
+          namespace: envoy-gateway
+      hostnames:
+        - headlamp.${DOMAIN_0}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: headlamp
+  namespace: headlamp
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: headlamp
+  extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - accept
+      - sec-fetch-mode
+      - sec-fetch-dest
+      - x-requested-with
+      - cookie
+      - authorization
+      - proxy-authorization
+      - x-forwarded-proto
+      - x-forwarded-for
+    http:
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: authelia
+          namespace: authelia
+          port: 9091
+          weight: 1
+      path: /api/authz/ext-authz/
+      headersToBackend:
+        - Remote-User
+        - Remote-Groups
+        - Remote-Email
+        - Remote-Name

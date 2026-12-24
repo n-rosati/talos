@@ -14,7 +14,6 @@ spec:
         name: truecharts
         namespace: flux-system
   values:
-    TZ: America/Toronto
     workload:
       main:
         podSpec:

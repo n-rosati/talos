@@ -16,13 +16,11 @@ spec:
         name: truecharts
         namespace: flux-system
   values:
-    ## set stopAll to "true" if you do not want to use blocky
-    # and/or disable its service
     global:
       stopAll: false
     workload:
       main:
-        replicas: 3
+        replicas: 2
     service:
       dns:
         externalTrafficPolicy: Local
