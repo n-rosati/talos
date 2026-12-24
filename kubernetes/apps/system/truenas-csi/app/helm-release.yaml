@@ -5,7 +5,6 @@ metadata:
   namespace: truenas-csi
 spec:
   interval: 1h
-  releaseName: truenas-csi
   chart:
     spec:
       chart: truenas-csi

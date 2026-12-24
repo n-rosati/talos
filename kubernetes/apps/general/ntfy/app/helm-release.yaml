@@ -1,0 +1,109 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ntfy
+  namespace: ntfy
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: ntfy
+      version: 15.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: ntfy
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - ntfy.${DOMAIN_0}
+        integrations:
+          envoy: 
+            enabled: true
+          homepage:
+            enabled: true
+            name: Ntfy
+            description: HTTP-based pub-sub notification service
+            icon: ntfy
+            group: Apps
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            widget:
+              enabled: true
+              type: ntfy
+              custom:
+                key: ${NTFY_ACCESS_TOKEN}
+                url: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+                topic: notes
+                fields: '["lastReceived"]'
+    persistence:
+      webpush:
+        enabled: true
+        mountPath: "/var/lib/ntfy"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                NTFY_BASE_URL: "https://{{ ( index .Values.route.main.hostnames 0 ) }}"
+                NTFY_BEHIND_PROXY: "true"
+                NTFY_DATABASE_URL:
+                  secretKeyRef:
+                    expandObjectName: false
+                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    key: urlnossl
+                NTFY_AUTH_DEFAULT_ACCESS: "deny-all"
+                NTFY_ENABLE_LOGIN: "true"
+                NTFY_REQUIRE_LOGIN: "true"
+                ENABLE_ATTACHMENT_CACHE_DIR: true
+                NTFY_CACHE_DURATION: "31d"
+                NTFY_ATTACHMENT_FILE_SIZE_LIMIT: "1G"
+                NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT: "9500M"
+                NTFY_ATTACHMENT_EXPIRY_DURATION: "31d"
+                NTFY_WEB_PUSH_PUBLIC_KEY: "${NTFY_WEBPUSH_PUBLIC_KEY}"
+                NTFY_WEB_PUSH_PRIVATE_KEY: "${NTFY_WEBPUSH_PRIVATE_KEY}"
+                NTFY_WEB_PUSH_EMAIL_ADDRESS: "${PERSONAL_EMAIL}"
+                NTFY_UPSTREAM_BASE_URL: "https://ntfy.sh"
+                NTFY_AUTH_ACCESS: "*:up*:write-only"
+                NTFY_LOG_LEVEL: "debug"
+                NTFY_AUTH_USERS: ${NTFY_USERS}
+                NTFY_PROXY_TRUSTED_HOSTS: ${PODNET}
+                NTFY_MESSAGE_DELAY_LIMIT: "31d"
+    metrics:
+      main:
+        enabled: true
+    dependencies:
+      postgresql:
+        enabled: true
+        depconfig:
+          postgresqlDatabase: ntfy
+          postgresqlUsername: ntfy
+          password: ${NTFY_DB_PASSWORD}
+        operator:
+          mode: recovery
+          backups:
+            enabled: true
+            revision: "4"
+            credentials: home-s3
+          recovery:
+            revision: "3"
+            credentials: home-s3
+          monitoring:
+            enablePodMonitor: true
+          cluster:
+            instances: 1
+            singleNode: true

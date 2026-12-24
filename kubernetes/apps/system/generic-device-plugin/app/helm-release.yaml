@@ -13,5 +13,4 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  releaseName: generic-device-plugin
   values: {}

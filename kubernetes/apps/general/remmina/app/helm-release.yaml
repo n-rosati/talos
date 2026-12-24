@@ -1,0 +1,59 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: remmina
+  namespace: remmina
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: remmina
+      version: 16.2.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: remmina
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    persistence:
+      config:
+        volsync:
+          - name: config
+            type: restic
+            credentials: home-s3
+            dest:
+              enabled: true
+            src:
+              enabled: true
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - remmina.${DOMAIN_0}
+        integrations:
+          envoy:
+            enabled: true
+            auth:
+              type: authelia
+              forwardClientIP: true
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
+          homepage:
+            enabled: true
+            name: Remmina
+            description: Remote desktop client
+            icon: remmina
+            group: Apps
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            widget:
+              enabled: false

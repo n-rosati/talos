@@ -1,0 +1,171 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo
+  namespace: forgejo
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: codeberg.org/forgejo/forgejo
+      pullPolicy: IfNotPresent
+      tag: 17.0.4-rootless
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: forgejo
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    service:
+      main:
+        enabled: true
+        type: LoadBalancer
+        ports:
+          main:
+            enabled: true
+            port: 3000
+            protocol: http
+            targetPort: 3000
+          ssh:
+            enabled: true
+            port: 22
+            protocol: tcp
+            targetPort: 22
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - code.${DOMAIN_0}
+        integrations:
+          envoy:
+            enabled: true
+          homepage:
+            enabled: true
+            name: Forgejo
+            description: Code repository
+            icon: https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/public/assets/img/forgejo.svg
+            group: Apps
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            widget:
+              enabled: false
+    persistence:
+      forgejo:
+        enabled: true
+        type: pvc
+        mountPath: /etc/gitea
+        volsync:
+          - name: forgejo
+            type: restic
+            credentials: home-s3
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      conf:
+        enabled: true
+        type: pvc
+        mountPath: /var/lib/gitea
+        volsync:
+          - name: conf
+            type: restic
+            credentials: home-s3
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      ssh-key:
+        enabled: true
+        type: secret
+        readOnly: true
+        objectName: ssh-secrets
+        expandObjectName: false
+        mountPath: "/var/lib/ssh-key"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  path: "/"
+                  port: 3000
+                  type: http
+                readiness:
+                  enabled: true
+                  port: 3000
+                  type: http
+                startup:
+                  enabled: false
+              env:
+                FORGEJO__database__DB_TYPE: postgres
+                FORGEJO__database__HOST: 
+                  secretKeyRef:
+                    expandObjectName: false
+                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    key: plainhost
+                FORGEJO__database__NAME: "forgejo"
+                FORGEJO__database__USER: "forgejo"
+                FORGEJO__database__PASSWD: 
+                  secretKeyRef:
+                    expandObjectName: false
+                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    key: postgresql-password
+                FORGEJO__mailer__ENABLED: "true"
+                FORGEJO__mailer__SMTP_ADDR: "${SMTP_SERVER}"
+                FORGEJO__mailer__SMTP_PORT: "${SMTP_PORT}"
+                FORGEJO__mailer__USER: "${SERVICE_EMAIL}"
+                FORGEJO__mailer__PASSWD: "${SERVICE_EMAIL_PASSWORD}"
+                FORGEJO__mailer__FROM: "Forgejo <${SERVICE_EMAIL}>"
+                FORGEJO__security__PASSWORD_CHECK_PWN: "true"
+                FORGEJO__repository.signing__FORMAT: "ssh"
+                FORGEJO__repository.signing__SIGNING_KEY: "/var/lib/ssh-key/public.key"
+                FORGEJO__security__SECRET_KEY: "${FORGEJO_SECRET_KEY}"
+                FORGEJO__repository.signing__DEFAULT_TRUST_MODEL: "committer"
+                FORGEJO__openid__ENABLE_OPENID_SIGNIN: false
+                FORGEJO__openid__ENABLE_OPENID_SIGNUP: true
+                FORGEJO__openid__WHITELISTED_URIS: auth.${DOMAIN_0}
+                FORGEJO__server__ROOT_URL: https://code.${DOMAIN_0}
+                FORGEJO__security__REVERSE_PROXY_TRUSTED_PROXIES: "${SVCNET},192.168.2.0/24"
+                FORGEJO__server__SSH_DOMAIN: git.${DOMAIN_0}
+                FORGEJO__service__ENABLE_INTERNAL_SIGNIN: "true"
+                FORGEJO__service__DISABLE_REGISTRATION: "false"
+                FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION: "true"
+                FORGEJO__service__SHOW_REGISTRATION_BUTTON: "false"
+                FORGEJO__oauth2__USERNAME: userid
+                FORGEJO__oauth2__ENABLE_AUTO_REGISTRATION: true
+    dependencies:
+      postgresql:
+        enabled: true
+        depconfig:
+          postgresqlDatabase: forgejo
+          postgresqlUsername: forgejo
+          password: ${FORGEJO_DB_PASSWORD}
+        operator:
+          mode: recovery
+          backups:
+            enabled: true
+            revision: "3"
+            credentials: home-s3
+          recovery:
+            revision: "2"
+            credentials: home-s3
+          monitoring:
+            enablePodMonitor: true
+          cluster:
+            instances: 1
+            singleNode: true

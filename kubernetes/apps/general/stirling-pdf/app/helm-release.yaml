@@ -1,0 +1,53 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: stirling-pdf
+  namespace: stirling-pdf
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: stirling-pdf
+      version: 14.5.6
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - pdf.${DOMAIN_0}
+        integrations:
+          envoy:
+            enabled: true
+            auth:
+              type: authelia
+              forwardClientIP: true
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
+          homepage:
+            enabled: true
+            name: Stirling PDF
+            description: Web application to perform various operations on PDF files
+            icon: stirling-pdf
+            group: Apps
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            widget:
+              enabled: false
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              imageSelector: fullImage
+              env:
+                INSTALL_BOOK_AND_ADVANCED_HTML_OPS: true
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 2Gi
