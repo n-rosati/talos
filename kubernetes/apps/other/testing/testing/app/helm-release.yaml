@@ -13,17 +13,7 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  releaseName: testing
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
-    release_name: testing
     global:
       stopAll: false
     image:

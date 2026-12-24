@@ -4,6 +4,8 @@ resources:
   - external-services
   - flux-system
   - games
+  - general
+  - infrastructure
   - kube-system
   - media
   - networking
