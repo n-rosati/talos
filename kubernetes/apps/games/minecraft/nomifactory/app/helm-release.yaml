@@ -1,0 +1,163 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nomifactory
+  namespace: mc-nomifactory
+spec:
+  interval: 2m
+  timeout: 10m
+  chart:
+    spec:
+      chart: minecraft-java
+      version: 37.11.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: true
+    mcBackupImage:
+      repository: docker.io/itzg/mc-backup
+      tag: 2026.12.3@sha256:2ab7e6fc9565ad99df4ab6fac512211188ac055c3d136c781ed30567b1e41ae6
+      pullPolicy: Always
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: mc-nomifactory
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    service:
+      main:
+        enabled: true
+        annotations:
+          mc-router.itzg.me/externalServerName: "nomifactory.${DOMAIN_0}"
+      rcon:
+        enabled: true
+        type: LoadBalancer
+    persistence:
+      data:
+        targetSelector:
+          main:
+            main:
+              mountPath: /data
+            mcbackup:
+              mountPath: /data
+              readOnly: true
+        volsync:
+          - credentials: home-s3
+            name: home-s3
+            type: restic
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      backups:
+        enabled: true
+        type: nfs
+        path: ${NFS_BULK_DATA}/Backups/Minecraft/nomifactory
+        server: ${TRUENAS_IP}
+        targetSelector:
+          main:
+            mcbackup:
+              mountPath: /backups
+      config-overrides:
+        enabled: true
+        type: configmap
+        objectName: config-overrides
+        expandObjectName: false
+        targetSelector:
+          main:
+            main:
+              mountPath: /config
+              readOnly: true
+    mcbackup:
+      zstd_params:
+        - --long=25
+        - --single-thread
+      excludes:
+        - "*.jar"
+        - "cache"
+        - "logs"
+        - "*.tmp"
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              imageSelector: j8Image
+              env:
+                OPS: Hydranoid620
+                WHITELIST: Hydranoid620
+                DIFFICULTY: peaceful
+                VERSION: 1.12.2
+                CURSEFORGE_FILES: |
+                  ae2-fluid-crafting-rework
+                  flux-networks
+                  lazy-ae2
+                  libnine
+                  project-red-illumination
+                  zbgt
+                  chunkpregenerator
+                  carbon-config
+                TYPE: AUTO_CURSEFORGE
+                CF_API_KEY: ${CF_API_KEY}
+                CF_SLUG: nomi-ceu
+                CF_FILENAME_MATCHER: "1.7.7" # Pack version, is here to pin it
+                MAX_PLAYERS: 10
+                MOTD: Nomifactory!
+                PVP: true
+                MEMORY: "10G"
+                MAX_TICK_TIME: 60000
+                RCON_PASSWORD: ${MC_RCON_PASSWORD}
+                SEED: "8881742655673709427"
+                LEVEL_TYPE: "lostcities"
+                GENERATOR_SETTINGS: "{'profile':'rarecities'}"
+                FORCE_REDOWNLOAD: false
+                VIEW_DISTANCE: 12
+                SIMULATION_DISTANCE: 12
+                USE_AIKAR_FLAGS: true
+                USE_FLARE_FLAGS: false
+                USE_MEOWICE_FLAGS: false
+                USE_MEOWICE_GRAALVM_FLAGS: false
+                USE_SIMD_FLAGS: false
+                ALLOW_FLIGHT: true
+                STOP_SERVER_ANNOUNCE_DELAY: 15
+                STOP_DURATION: 40
+            mcbackup:
+              enabled: true
+              imageSelector: mcBackupImage
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
+              env:
+                BACKUP_METHOD: "tar"
+                DEST_DIR: "{{.Values.persistence.backups.targetSelector.main.mcbackup.mountPath}}"
+                SRC_DIR: "{{.Values.persistence.data.mountPath }}"
+                SERVER_PORT: "{{ .Values.service.main.ports.main.port }}"
+                RCON_HOST: '{{ printf "%s-rcon" (include "tc.v1.common.lib.chart.names.fullname" $) }}'
+                RCON_PORT: "{{ .Values.service.rcon.ports.rcon.port }}"
+                RCON_PASSWORD: "{{ .Values.workload.main.podSpec.containers.main.env.RCON_PASSWORD }}"
+                SERVER_HOST: '{{ include "tc.v1.common.lib.chart.names.fullname" $ }}'
+                ZSTD_PARAMETERS: '{{ join " " .Values.mcbackup.zstd_params }}'
+                EXCLUDES: '{{ join "," .Values.mcbackup.excludes }}'
+                BACKUP_INTERVAL: "1h"
+                INITIAL_DELAY: "2m"
+                LINK_LATEST: "false"
+                PAUSE_IF_NO_PLAYERS: "true"
+                PLAYERS_ONLINE_CHECK_INTERVAL: "1m"
+                PRUNE_BACKUPS_DAYS: "4"
+                TAR_COMPRESS_METHOD: "zstd"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 10Gi
+      limits:
+        cpu: 4000m
+        memory: 12Gi
