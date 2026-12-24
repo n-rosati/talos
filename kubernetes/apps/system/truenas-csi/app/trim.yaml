@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: truenas-iscsi-trim
+  namespace: truenas-csi
+spec:
+  selector:
+    matchLabels:
+      app: truenas-iscsi-trim
+  template:
+    metadata:
+      labels:
+        app: truenas-iscsi-trim
+    spec:
+      automountServiceAccountToken: false
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: fstrim
+          image: alpine:3.23
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - SYS_ADMIN
+          command:
+            - /bin/sh
+            - -ec
+          args:
+            - |
+              apk add --no-cache util-linux
+
+              while true; do
+                echo "Starting TrueNAS iSCSI filesystem trim"
+
+                mounts="$(findmnt -rn -t ext4,xfs -o TARGET \
+                  | grep -E '^/host-csi/.*/globalmount$' || true)"
+
+                if [ -z "$mounts" ]; then
+                  echo "No mounted iSCSI filesystems found"
+                else
+                  printf '%s\n' "$mounts" |
+                  while IFS= read -r mountpoint; do
+                    echo "Trimming: $mountpoint"
+                    fstrim -v "$mountpoint" || \
+                      echo "WARNING: Trim failed: $mountpoint"
+                  done
+                fi
+
+                echo "Trim complete. Sleeping for 7 days."
+                sleep 604800
+              done
+          volumeMounts:
+            - name: csi-staging
+              mountPath: /host-csi
+              mountPropagation: HostToContainer
+      volumes:
+        - name: csi-staging
+          hostPath:
+            path: /var/lib/kubelet/plugins/kubernetes.io/csi/csi.truenas.io
+            type: DirectoryOrCreate
