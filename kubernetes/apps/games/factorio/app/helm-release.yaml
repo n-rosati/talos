@@ -73,7 +73,11 @@ spec:
               env:
                 FACTORIO_RCON_HOST: factorio-rcon.factorio.svc.cluster.local
                 FACTORIO_RCON_PORT: "27015"
-                FACTORIO_RCON_PASSWORD: ${FACTORIO_RCON_PASSWORD}
+                FACTORIO_RCON_PASSWORD: 
+                  secretKeyRef:
+                    name: factorio-secrets
+                    key: rcon-password
+                    expandObjectName: false
               probes:
                 readiness:
                   enabled: false

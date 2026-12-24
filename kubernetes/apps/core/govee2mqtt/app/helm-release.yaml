@@ -49,4 +49,8 @@ spec:
                   enabled: false
               env:
                 GOVEE_MQTT_HOST: mosquitto.mosquitto.svc.cluster.local
-                GOVEE_API_KEY: ${GOVEE_API_KEY}
+                GOVEE_API_KEY:
+                  secretKeyRef:
+                    name: govee2mqtt-secrets
+                    key: api-key
+                    expandObjectName: false

@@ -91,9 +91,13 @@ spec:
         enabled: true
         type: secret
         readOnly: true
-        objectName: ssh-secrets
+        objectName: forgejo-secrets
         expandObjectName: false
-        mountPath: "/var/lib/ssh-key"
+        items:
+          - key: public.key
+            path: public.key
+          - key: private.key
+            path: private.key
     workload:
       main:
         podSpec:
@@ -134,7 +138,11 @@ spec:
                 FORGEJO__security__PASSWORD_CHECK_PWN: "true"
                 FORGEJO__repository.signing__FORMAT: "ssh"
                 FORGEJO__repository.signing__SIGNING_KEY: "/var/lib/ssh-key/public.key"
-                FORGEJO__security__SECRET_KEY: "${FORGEJO_SECRET_KEY}"
+                FORGEJO__security__SECRET_KEY:
+                  secretKeyRef:
+                    name: forgejo-secrets
+                    key: secret-key
+                    expandObjectName: false
                 FORGEJO__repository.signing__DEFAULT_TRUST_MODEL: "committer"
                 FORGEJO__openid__ENABLE_OPENID_SIGNIN: false
                 FORGEJO__openid__ENABLE_OPENID_SIGNUP: true

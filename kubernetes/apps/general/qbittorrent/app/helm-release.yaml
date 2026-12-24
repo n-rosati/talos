@@ -65,8 +65,8 @@ spec:
               enabled: true
               type: qbittorrent
               custom:
-                username: ${QBITTORRENT_USER}
-                password: ${QBITTORRENT_PASSWORD}
+                username: ${HOMEPAGE_QBITTORRENT_USER}
+                password: ${HOMEPAGE_QBITTORRENT_PASSWORD}
                 fields: '["upload", "download"]'
     persistence:
       config:

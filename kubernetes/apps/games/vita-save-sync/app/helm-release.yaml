@@ -66,4 +66,8 @@ spec:
                   port: 3000
                   type: http
               env:
-                USER_TOKEN: ${VITA_SAVE_SYNC_TOKEN}
+                USER_TOKEN: 
+                  secretKeyRef:
+                    name: vita-save-sync-secrets
+                    key: token
+                    expandObjectName: false

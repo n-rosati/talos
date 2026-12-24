@@ -67,10 +67,12 @@ spec:
         enabled: true
         type: secret
         readOnly: true
-        objectName: pgadmin-config
-        subPath: config.py
+        objectName: pgadmin-secrets
         expandObjectName: false
         mountPath: /pgadmin4/config.py
+        items:
+          - key: config.py
+            path: config.py
     workload:
       main:
         podSpec:
@@ -78,5 +80,9 @@ spec:
             main:
               env:
                 PGADMIN_DEFAULT_EMAIL: ${SERVICE_EMAIL}
-                PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+                PGADMIN_DEFAULT_PASSWORD:
+                  secretKeyRef:
+                    name: pgadmin-secrets
+                    key: admin-password
+                    expandObjectName: false
                 PGADMIN_CONFIG_SHARED_STORAGE: "[{ 'name': 'Storage', 'path': '/storage', 'restricted_access': False }]"

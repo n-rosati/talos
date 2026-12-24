@@ -80,10 +80,22 @@ spec:
             main:
               env:
                 AUTHENTICATION_METHOD: "External"
-                BETTER_AUTH_SECRET: ${GRM_BETTER_AUTH_SECRET}
+                BETTER_AUTH_SECRET:
+                  secretKeyRef:
+                    name: grm-secrets
+                    key: auth-secret
+                    expandObjectName: false
                 BETTER_AUTH_URL: "https://{{ ( index .Values.route.main.hostnames 0 ) }}"
-                AUTH_SETUP_TOKEN: ${GRM_SETUP_TOKEN}
-                GITHUB_ACCESS_TOKEN: ${GRM_GITHUB_ACCESS_TOKEN}
+                AUTH_SETUP_TOKEN:
+                  secretKeyRef:
+                    name: grm-secrets
+                    key: setup-token
+                    expandObjectName: false
+                GITHUB_ACCESS_TOKEN:
+                  secretKeyRef:
+                    name: grm-secrets
+                    key: github-token
+                    expandObjectName: false
                 MAIL_HOST: ${SMTP_SERVER}
                 MAIL_PORT: ${SMTP_PORT}
                 MAIL_USERNAME: ${SERVICE_EMAIL}

@@ -67,7 +67,7 @@ spec:
             widget:
               enabled: true
               type: customapi
-              url: http://${PARTDB_DNS}:3000/api/parts
+              url: http://part-db-app-template.part-db.svc.cluster.local:3000/api/parts
               custom:
                 method: GET
                 headers.Authorization: Bearer ${HOMEPAGE_PARTDB_KEY}
@@ -131,12 +131,14 @@ spec:
                   type: http
                   path: /
               env:
-                AI_OLLAMA_ENDPOINT: "http://ollama-api.ollama.svc.cluster.local:11434"
-                AI_OLLAMA_API_KEY: ${PARTDB_OLLAMA_API_KEY}
                 ALLOW_ATTACHMENT_DOWNLOADS: "1"
                 ALLOW_EMAIL_PW_RESET: "true"
                 APP_ENV: docker
-                APP_SECRET: ${PARTDB_SECRET}
+                APP_SECRET:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: app-secret
+                    expandObjectName: false
                 ATTACHMENT_DOWNLOAD_BY_DEFAULT: "1"
                 BANNER: 'Welcome to Part-DB.  <blockquote class=''pb-0''> <p style=''font-size: 12px''> And God said <br> $\\nabla \\cdot \\vec{D} = \\rho$, $\\nabla \\cdot \\vec{B} = 0$, $\\nabla \\times \\vec{E} = -\\frac{\\partial \\vec{B}}{\\partial t}$, $\\nabla \\times \\vec{H} = \\vec{j} + \\frac{\\partial \\vec{D}}{\\partial t}$,  <br> and then there was light. </p> </blockquote>'
                 BASE_CURRENCY: CAD
@@ -152,7 +154,11 @@ spec:
                 DEFAULT_URI: https://partdb.${DOMAIN_0}/
                 EMAIL_SENDER_EMAIL: ${SERVICE_EMAIL}
                 EMAIL_SENDER_NAME: PartDB Service
-                FIXER_API_KEY: ${PARTDB_FIXER_API_KEY}
+                FIXER_API_KEY:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: fixer-api-key
+                    expandObjectName: false
                 HISTORY_SAVE_CHANGED_DATA: "true"
                 HISTORY_SAVE_CHANGED_FIELDS: "true"
                 HISTORY_SAVE_NEW_DATA: "true"
@@ -161,20 +167,40 @@ spec:
                 MAILER_DSN: ${SMTP_MAILER_DSN}
                 MCP_ENABLED: "1"
                 MCP_EDITING_ENABLED: "1"
-                PROVIDER_DIGIKEY_CLIENT_ID: ${PARTDB_DIGIKEY_CLIENT_ID}
+                PROVIDER_DIGIKEY_CLIENT_ID:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: digikey-client-id
+                    expandObjectName: false
                 PROVIDER_DIGIKEY_COUNTRY: CA
                 PROVIDER_DIGIKEY_CURRENCY: CAD
                 PROVIDER_DIGIKEY_LANGUAGE: en
-                PROVIDER_DIGIKEY_SECRET: ${PARTDB_DIGIKEY_SECRET}
-                PROVIDER_ELEMENT14_KEY: ${PARTDB_ELEMENT14_KEY}
+                PROVIDER_DIGIKEY_SECRET:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: digikey-secret
+                    expandObjectName: false
+                PROVIDER_ELEMENT14_KEY:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: element14-key
+                    expandObjectName: false
                 PROVIDER_ELEMENT14_STORE_ID: canada.newark.com
                 PROVIDER_GENERIC_WEB_ENABLED: 1
                 PROVIDER_LCSC_CURRENCY: CAD
                 PROVIDER_LCSC_ENABLED: "1"
                 PROVIDER_OCOTPART_COUNTRY: "Canada"
-                PROVIDER_OCTOPART_CLIENT_ID: ${PARTDB_OCTOPART_CLIENT_ID}
+                PROVIDER_OCTOPART_CLIENT_ID:
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: octopart-client-id
+                    expandObjectName: false
                 PROVIDER_OCTOPART_CURRENCY: CAD
-                PROVIDER_OCTOPART_SECRET: ${PARTDB_OCTOPART_SECRET}
+                PROVIDER_OCTOPART_SECRET: 
+                  secretKeyRef:
+                    name: partdb-secrets
+                    key: octopart-secret
+                    expandObjectName: false
                 PROVIDER_OCOTPART_ONLY_AUTHORIZED_SELLERS: "1"
                 TRUSTED_PROXIES: 172.16.0.0/16,172.17.0.0/16
                 TRUSTED_HOSTS: partdb.${DOMAIN_0},part-db-app-template.part-db.svc.cluster.local

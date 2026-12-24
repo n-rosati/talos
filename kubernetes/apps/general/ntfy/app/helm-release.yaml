@@ -45,7 +45,7 @@ spec:
               enabled: true
               type: ntfy
               custom:
-                key: ${NTFY_ACCESS_TOKEN}
+                key: ${HOMEPAGE_NTFY_TOKEN}
                 url: https://{{ ( index .Values.route.main.hostnames 0 ) }}
                 topic: notes
                 fields: '["lastReceived"]'
@@ -74,13 +74,25 @@ spec:
                 NTFY_ATTACHMENT_FILE_SIZE_LIMIT: "1G"
                 NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT: "9500M"
                 NTFY_ATTACHMENT_EXPIRY_DURATION: "31d"
-                NTFY_WEB_PUSH_PUBLIC_KEY: "${NTFY_WEBPUSH_PUBLIC_KEY}"
-                NTFY_WEB_PUSH_PRIVATE_KEY: "${NTFY_WEBPUSH_PRIVATE_KEY}"
+                NTFY_WEB_PUSH_PUBLIC_KEY:
+                  secretKeyRef:
+                    name: ntfy-secrets
+                    key: web-push-public-key
+                    expandObjectName: false
+                NTFY_WEB_PUSH_PRIVATE_KEY:
+                  secretKeyRef:
+                    name: ntfy-secrets
+                    key: web-push-private
+                    expandObjectName: false
                 NTFY_WEB_PUSH_EMAIL_ADDRESS: "${PERSONAL_EMAIL}"
                 NTFY_UPSTREAM_BASE_URL: "https://ntfy.sh"
                 NTFY_AUTH_ACCESS: "*:up*:write-only"
                 NTFY_LOG_LEVEL: "debug"
-                NTFY_AUTH_USERS: ${NTFY_USERS}
+                NTFY_AUTH_USERS:
+                  secretKeyRef:
+                    name: ntfy-secrets
+                    key: users
+                    expandObjectName: false
                 NTFY_PROXY_TRUSTED_HOSTS: ${PODNET}
                 NTFY_MESSAGE_DELAY_LIMIT: "31d"
     metrics:

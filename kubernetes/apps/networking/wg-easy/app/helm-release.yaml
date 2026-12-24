@@ -13,6 +13,15 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
+  valuesFrom:
+    - kind: Secret
+      name: wg-easy-secrets
+      valuesKey: username
+      targetPath: route.main.integrations.homepage.widget.custom.username
+    - kind: Secret
+      name: wg-easy-secrets
+      valuesKey: password
+      targetPath: route.main.integrations.homepage.widget.custom.password
   values:
     global:
       stopAll: false
@@ -59,8 +68,8 @@ spec:
               url: http://wg-easy.wg-easy.svc.cluster.local:51821
               custom:
                 version: "2"
-                username: ${WG_USERNAME}
-                password: ${WG_PASSWORD}
+                username: ${HOMEPAGE_WG_USERNAME}
+                password: ${HOMEPAGE_WG_PASSWORD}
     persistence:
       config:
         volsync:
@@ -79,8 +88,16 @@ spec:
             main:
               env:
                 INIT_ENABLED: true
-                INIT_USERNAME: admin
-                INIT_PASSWORD: ${WG_PASSWORD}
+                INIT_USERNAME:
+                  secretKeyRef:
+                    name: wg-easy-secrets
+                    key: username
+                    expandObjectName: false
+                INIT_PASSWORD: 
+                  secretKeyRef:
+                    name: wg-easy-secrets
+                    key: password
+                    expandObjectName: false
                 INIT_HOST: wireguard.${DOMAIN_0}
                 INIT_PORT: 51820
                 INIT_DNS: ${BLOCKY_IP}

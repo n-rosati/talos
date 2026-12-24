@@ -13,6 +13,10 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
+  valuesFrom:
+    - kind: Secret
+      name: nextcloud-secrets
+      valuesKey: credentials
   values:
     global:
       stopAll: false
@@ -103,11 +107,6 @@ spec:
     nextcloud:
       collabora:
         enabled: true
-        username: ${COLLABORA_USERNAME}
-        password: ${COLLABORA_PASSWORD}
-      credentials:
-        initialAdminUser: ${NEXTCLOUD_ADMIN_USER}
-        initialAdminPassword: ${NEXTCLOUD_ADMIN_PASSWORD}
       general:
         default_phone_region: CA
         accessIP: ${ENVOY_EXTERNAL_IP}

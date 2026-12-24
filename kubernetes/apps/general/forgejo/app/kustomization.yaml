@@ -3,6 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - helm-release.yaml
-  - ssh.secret.yaml
-  - runner.secret.yaml
+  - .secret.yaml
   - runner.helm-release.yaml
+  - runner.secret.yaml

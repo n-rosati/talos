@@ -80,5 +80,13 @@ spec:
           containers:
             main:
               env:
-                RWA_USERNAME: ${RWA_USERNAME}
-                RWA_PASSWORD: ${RWA_PASSWORD}
+                RWA_USERNAME:
+                  secretKeyRef:
+                    name: rcon-webadmin-secrets
+                    key: password
+                    expandObjectName: false
+                RWA_PASSWORD: 
+                  secretKeyRef:
+                    name: rcon-webadmin-secrets
+                    key: username
+                    expandObjectName: false
