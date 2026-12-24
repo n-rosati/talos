@@ -21,13 +21,12 @@ spec:
             username: flux
             groups:
               - flux-admin
-
-      # httpRoute:
-      #   enabled: true
-      #   hostnames:
-      #     - flux-operator.${DOMAIN_0}
-      #   parentRefs:
-      #     - name: envoy-internal
-      #       namespace: envoy-gateway
-      # networkPolicy:
-      #   create: false
+      httpRoute:
+        enabled: true
+        hostnames:
+          - flux-operator.${DOMAIN_0}
+        parentRefs:
+          - name: envoy-internal
+            namespace: envoy-gateway
+      networkPolicy:
+        create: false
