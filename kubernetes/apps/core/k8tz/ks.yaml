@@ -5,7 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/core/k8tz/app
+  retryInterval: 10m
+  timeout: 10m
+  path: kubernetes/apps/core/k8tz/app
   prune: true
   sourceRef:
     kind: GitRepository

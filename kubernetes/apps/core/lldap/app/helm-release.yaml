@@ -5,7 +5,6 @@ metadata:
   namespace: lldap
 spec:
   interval: 2m
-  timeout: 20m
   chart:
     spec:
       chart: lldap
@@ -14,14 +13,6 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
     global:
       stopAll: false

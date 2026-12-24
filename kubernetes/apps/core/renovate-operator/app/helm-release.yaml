@@ -13,14 +13,6 @@ spec:
         kind: HelmRepository
         name: mogenius
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
     route:
       enabled: true

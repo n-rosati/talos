@@ -5,7 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/infra/mosquitto/app
+  retryInterval: 10m
+  timeout: 10m
+  path: kubernetes/apps/core/mosquitto/app
   prune: true
   sourceRef:
     kind: GitRepository
