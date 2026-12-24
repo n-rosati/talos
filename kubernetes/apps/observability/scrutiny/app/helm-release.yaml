@@ -13,14 +13,6 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
     global:
       stopAll: false
@@ -30,7 +22,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
           - scrutinykube.${DOMAIN_0}
