@@ -13,7 +13,7 @@ spec:
   chart:
     spec:
       chart: cilium
-      version: 1.20.5
+      version: 1.20.6
       sourceRef:
         kind: HelmRepository
         name: cilium
@@ -62,6 +62,8 @@ spec:
       enabled: true
     operator:
       rollOutPods: true
-      # Set to 2 for high availability on multi-node clusters.
-      replicas: 1
+      replicas: 2
     rollOutCiliumPods: true
+    # For wireguard
+    socketLB:
+      hostNamespaceOnly: true
