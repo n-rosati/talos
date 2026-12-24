@@ -1,8 +1,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: bluebubbles-es
-  namespace: bluebubbles-es
+  name: s3
+  namespace: s3
 spec:
   interval: 2m
   chart:
@@ -13,27 +13,20 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
     service:
       main:
         type: ExternalIP
-        externalIP: ${MAC_IP}
+        externalIP: ${TRUENAS_IP}
+        useSlice: false
         ports:
           main:
             protocol: http
-            port: 1234
+            port: ${S3_PORT}
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - bluebubbles.${DOMAIN_0}
+          - s3.${DOMAIN_0}

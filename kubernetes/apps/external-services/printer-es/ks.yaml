@@ -5,7 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/external-services/printer-es/app
+  retryInterval: 10m
+  timeout: 10m
+  path: kubernetes/apps/external-services/printer-es/app
   prune: true
   sourceRef:
     kind: GitRepository

@@ -1,8 +1,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: scrutiny-es
-  namespace: scrutiny-es
+  name: borgui-es
+  namespace: borg-es
 spec:
   interval: 2m
   chart:
@@ -13,31 +13,22 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
     service:
       main:
         type: ExternalIP
         externalIP: ${TRUENAS_IP}
-        useSlice: false
         ports:
           main:
             protocol: http
-            port: 31054
+            port: 30406
     route:
       main:
         enabled: true
-        gateway: envoy-external
+        gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - scrutiny.${DOMAIN_0}
+          - borgui.${DOMAIN_0}
         integrations:
           envoy:
             enabled: true
@@ -47,12 +38,9 @@ spec:
               internalHost: ${AUTHELIA_INTERNAL_DNS}
           homepage:
             enabled: true
-            name: Scrutiny (TrueNAS)
-            description: Disk SMART monitoring
-            icon: scrutiny.png
-            group: Observability
-            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            name: BorgWarehouse
+            description: "Borg backup repository manager"
+            group: Infrastructure
+            icon: https://github.com/Ravinou/borgwarehouse/raw/refs/heads/main/public/borgwarehouse-ghost.svg
             widget:
-              enabled: true
-              type: scrutiny
-              url: http://{{ .Values.service.main.externalIP }}:31054
+              enabled: false
