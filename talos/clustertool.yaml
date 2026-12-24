@@ -34,7 +34,6 @@ bootstrap:
     - chart: metallb
     - chart: metallb-config
     - chart: snapshot-controller
-    - manifest: kubernetes/apps/system/truenas-csi/app/.secret.yaml
     - chart: truenas-csi
     - chart: volsync
     - chart: cloudnative-pg
