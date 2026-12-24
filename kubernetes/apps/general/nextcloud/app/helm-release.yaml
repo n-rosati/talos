@@ -71,19 +71,19 @@ spec:
               enabled: true
       data:
         type: nfs
-        server: ${TRUENAS_IP}
-        path: ${NFS_APP_DATA}/Nextcloud
+        server: ${TRUENAS_STORAGE_IP}
+        path: ${APPDATA_STORAGE_NFS}/Nextcloud
       software-external-storage:
         enabled: true
         type: nfs
-        server: ${TRUENAS_IP}
-        path: ${NFS_BULK_DATA}/Software
+        server: ${TRUENAS_STORAGE_IP}
+        path: ${BULK_STORAGE_NFS}/Software
         mountPath: /mnt/Software
       orcaslicer-external-storage:
         enabled: true
         type: nfs
-        server: ${TRUENAS_IP}
-        path: ${NFS_APP_DATA}/OrcaSlicer
+        server: ${TRUENAS_STORAGE_IP}
+        path: ${APPDATA_STORAGE_NFS}/OrcaSlicer
         mountPath: /mnt/OrcaSlicer
     dependencies:
       postgresql:

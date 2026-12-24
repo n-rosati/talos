@@ -72,9 +72,9 @@ spec:
       media:
         enabled: true
         type: nfs
-        path: ${NFS_BULK_DATA}/Media
+        path: ${BULK_STORAGE_NFS}/Media
         mountPath: /media
-        server: ${TRUENAS_IP}
+        server: ${TRUENAS_STORAGE_IP}
     autodiscovery:
       enabled: true
     workload:

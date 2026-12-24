@@ -41,8 +41,8 @@ spec:
       data:
         enabled: true
         type: nfs
-        path: ${NFS_BULK_DATA}/Backups/VitaSaves
-        server: ${TRUENAS_IP}
+        path: ${BULK_STORAGE_NFS}/Backups/VitaSaves
+        server: ${TRUENAS_STORAGE_IP}
         mountPath: /app/data
     workload:
       main:

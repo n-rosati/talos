@@ -75,15 +75,15 @@ spec:
         type: nfs
         enabled: true
         readOnly: false
-        server: ${TRUENAS_IP}
-        path: ${NFS_BULK_DATA}/Media
+        server: ${TRUENAS_STORAGE_IP}
+        path: ${BULK_STORAGE_NFS}/Media
         mountPath: /media
       other-media:
         type: nfs
         enabled: true
         readOnly: false
-        server: ${TRUENAS_IP}
-        path: ${NFS_BULK_DATA}/Media/Other
+        server: ${TRUENAS_STORAGE_IP}
+        path: ${BULK_STORAGE_NFS}/Media/Other
         mountPath: /othermedia
     resources:
       requests:

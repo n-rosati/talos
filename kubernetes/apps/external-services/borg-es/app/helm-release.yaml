@@ -17,7 +17,7 @@ spec:
     service:
       main:
         type: ExternalIP
-        externalIP: ${TRUENAS_IP}
+        externalIP: ${TRUENAS_STORAGE_IP}
         ports:
           main:
             protocol: http

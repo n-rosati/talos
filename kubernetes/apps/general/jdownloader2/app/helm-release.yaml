@@ -65,8 +65,8 @@ spec:
         type: nfs
         enabled: true
         mountPath: /output
-        path: ${NFS_APP_DATA}/JDownloader2
-        server: ${TRUENAS_IP}
+        path: ${APPDATA_STORAGE_NFS}/JDownloader2
+        server: ${TRUENAS_STORAGE_IP}
     resources:
       limits:
         cpu: 1000m

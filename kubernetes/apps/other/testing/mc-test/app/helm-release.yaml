@@ -72,7 +72,7 @@ spec:
               mountPath: /backups
         type: nfs
         path: /mnt/DSU/Backups/Minecraft/mc-test
-        server: ${TRUENAS_IP}
+        server: ${TRUENAS_STORAGE_IP}
       data:
         targetSelector:
           main:

@@ -51,8 +51,8 @@ spec:
       nfs-vol:
         enabled: true
         type: nfs
-        server: "${TRUENAS_IP}"
-        path: ${NFS_APP_DATA}/pgAdmin
+        server: "${TRUENAS_STORAGE_IP}"
+        path: ${APPDATA_STORAGE_NFS}/pgAdmin
         mountPath: /storage
       config:
         volsync:

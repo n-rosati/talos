@@ -65,8 +65,8 @@ spec:
       backups:
         enabled: true
         type: nfs
-        path: ${NFS_BULK_DATA}/Backups/Minecraft/statech-industry
-        server: ${TRUENAS_IP}
+        path: ${BULK_STORAGE_NFS}/Backups/Minecraft/statech-industry
+        server: ${TRUENAS_STORAGE_IP}
         targetSelector:
           main:
             mcbackup:

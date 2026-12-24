@@ -57,8 +57,8 @@ spec:
       backups:
         enabled: true
         type: nfs
-        path: ${NFS_BULK_DATA}/Backups/Minecraft/nomifactory
-        server: ${TRUENAS_IP}
+        path: ${BULK_STORAGE_NFS}/Backups/Minecraft/nomifactory
+        server: ${TRUENAS_STORAGE_IP}
         targetSelector:
           main:
             mcbackup:

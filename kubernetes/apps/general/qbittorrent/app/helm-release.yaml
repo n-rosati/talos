@@ -81,6 +81,6 @@ spec:
       data:
         enabled: true
         type: nfs
-        path: ${NFS_APP_DATA}/qBittorrent
+        path: ${APPDATA_STORAGE_NFS}/qBittorrent
         mountPath: /mnt/Torrents
-        server: ${TRUENAS_IP}
+        server: ${TRUENAS_STORAGE_IP}
