@@ -3,9 +3,9 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: metallb
+  name: bjw-s
   namespace: flux-system
 spec:
   type: oci
   interval: 2h
-  url: oci://quay.io/metallb/chart
+  url: oci://ghcr.io/bjw-s-labs/helm
