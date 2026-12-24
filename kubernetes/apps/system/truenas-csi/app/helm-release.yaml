@@ -15,6 +15,8 @@ spec:
         name: truenas
         namespace: flux-system
   values:
+    controller:
+      replicas: 2
     # in truenas you must make a iSCSI portal under shares > iscsi > portals
     truenas:
       url: "wss://${TRUENAS_MYST_IP}"
@@ -28,11 +30,21 @@ spec:
         allowVolumeExpansion: true
         parameters:
           protocol: iscsi
-          datasetPath: "k8s" # the dataset under the Pool set above to store in
-          fsType: ext4
-          sparse: true
+          datasetPath: "k8s/iscsi" # the dataset under the Pool set above to store in
           compression: "LZ4"
           sync: "STANDARD"
+          sparse: true
+          fsType: ext4
+      - name: truenas-nfs
+        isDefault: false
+        allowVolumeExpansion: true
+        parameters:
+          protocol: nfs
+          datasetPath: "k8s/nfs" # the dataset under the Pool set above to store in
+          compression: "LZ4"
+          sync: "STANDARD"
+          nfs.mountOptions: "hard,nfsvers=4.1,noatime,nconnect=4"
+          nfs.rootSquash: "false"
     volumeSnapshotClass:
       enabled: true
     metrics:
