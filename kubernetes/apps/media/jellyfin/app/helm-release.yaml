@@ -1,0 +1,90 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: jellyfin
+  namespace: jellyfin
+spec:
+  interval: 2m
+  timeout: 10m
+  chart:
+    spec:
+      chart: jellyfin
+      version: 26.2.2
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    credentials:
+      home-s3:
+        type: s3
+        url: ${S3_URL}
+        bucket: jellyfin
+        encrKey: ${BACKUP_ENCRYPTION_KEY}
+        accessKey: ${S3_ACCESS_KEY}
+        secretKey: ${S3_SECRET_KEY}
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - jellyfin.${DOMAIN_0}
+        integrations:
+          homepage:
+            enabled: true
+            name: Jellyfin
+            description: Media organization and playback system
+            icon: jellyfin
+            group: Media
+            href: https://{{ ( index .Values.route.main.hostnames 0 ) }}
+            widget:
+              enabled: true
+              type: jellyfin
+              url: http://jellyfin.jellyfin.svc.cluster.local:8096
+              custom:
+                key: ${HOMEPAGE_JELLYFIN_KEY}
+                version: "2"
+                enableBlocks: true
+                enableNowPlaying: true
+                fields: '["movies", "series", "episodes"]'
+    persistence:
+      config:
+        volsync:
+          - credentials: home-s3
+            name: config
+            type: restic
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      data:
+        volsync:
+          - credentials: home-s3
+            name: data
+            type: restic
+            dest:
+              enabled: true
+            src:
+              enabled: true
+      media:
+        enabled: true
+        type: nfs
+        path: ${NFS_BULK_DATA}/Media
+        mountPath: /media
+        server: ${TRUENAS_IP}
+    autodiscovery:
+      enabled: true
+    workload:
+      broadcastproxy:
+        enabled: true
+      main:
+        podSpec:
+          containers:
+            main:
+              resources:
+                limits:
+                  cpu: 4000m
+                  memory: 6Gi

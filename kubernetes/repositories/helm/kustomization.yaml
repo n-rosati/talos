@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  name: helm-repos
+  namespace: flux-system
+resources:
+  - bjw-s.yaml
+  - cilium.yaml
+  - cnpg.yaml
+  - home-ops-mirror.yaml
+  - jetstack.yaml
+  - k8tz.yaml
+  - metallb.yaml
+  - mogenius.yaml
+  - node-feature-discovery.yaml
+  - prometheus-community.yaml
+  - stakater.yaml
+  - truecharts.yaml

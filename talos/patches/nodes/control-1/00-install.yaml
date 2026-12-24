@@ -1,0 +1,24 @@
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  # Image Factory customization included in the schematic ID below:
+  # customization:
+  #     systemExtensions:
+  #         officialExtensions:
+  #             - siderolabs/iscsi-tools
+  #             - siderolabs/nfs-utils
+  #             - siderolabs/nfsrahead
+  #             - siderolabs/nut-client
+  #             - siderolabs/qemu-guest-agent
+  #             - siderolabs/util-linux-tools
+  #     bootloader: sd-boot
+  # These comments are documentation only. To change the image, register the
+  # updated customization with Image Factory and replace the schematic ID below.
+  # Existing nodes require an image upgrade; genconfig/apply alone is not enough.
+  image: factory.talos.dev/metal-installer/23e20aec7718ef8569fad30b1d1090b57808080e0752afbb2cba734e8b7d7221:${TALOS_VERSION}
+provisioning:
+  diskSelector:
+    # Exclude loop devices and installation media. Refine this to the intended
+    # disk's serial or dev_path when more than one writable disk matches.
+    match: disk.size <= 2000u * GB && disk.transport != "" && !disk.readonly && !disk.cdrom && !disk.dev_path.startsWith("/dev/loop")
+

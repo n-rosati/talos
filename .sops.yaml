@@ -1,5 +1,13 @@
-## Do not edit between this and DO NOT REMOVE
+stores:
+  yaml:
+    indent: 2
 creation_rules:
+  - path_regex: ^kubernetes/.*\.(secret|sops)\.ya?ml$
+    encrypted_regex: "^(data|stringData)$"
+    mac_only_encrypted: true
+    age: age1wyf88uzyr9gf5jr5z0l2x735cvm6dtkxatw5g37ssurrt3gwn9mqdxnz7z
+  - path_regex: ^talos/secrets\.sops\.ya?ml$
+    age: age1wyf88uzyr9gf5jr5z0l2x735cvm6dtkxatw5g37ssurrt3gwn9mqdxnz7z
   - path_regex: ^clusters.*kubernetes.*values.ya?ml$
     age: age1wyf88uzyr9gf5jr5z0l2x735cvm6dtkxatw5g37ssurrt3gwn9mqdxnz7z
     encrypted_regex: "((?i)(displayname|email|pass|ca|id|bootstraptoken|secretboxencryptionsecret|secrets|secrets|password|cert|secret($|[^N])|key|token|^data$|^stringData))"
@@ -10,4 +18,3 @@ creation_rules:
     age: age1wyf88uzyr9gf5jr5z0l2x735cvm6dtkxatw5g37ssurrt3gwn9mqdxnz7z
   - path_regex: talsecret.yaml
     age: age1wyf88uzyr9gf5jr5z0l2x735cvm6dtkxatw5g37ssurrt3gwn9mqdxnz7z
-## DO NOT REMOVE: Personal setting go under this line

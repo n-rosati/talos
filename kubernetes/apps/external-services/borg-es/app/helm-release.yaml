@@ -1,0 +1,46 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: borgui-es
+  namespace: borg-es
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: external-service
+      version: 19.3.1
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    service:
+      main:
+        type: ExternalIP
+        externalIP: ${TRUENAS_IP}
+        ports:
+          main:
+            protocol: http
+            port: 30406
+    route:
+      main:
+        enabled: true
+        gateway: envoy-internal
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - borgui.${DOMAIN_0}
+        integrations:
+          envoy:
+            enabled: true
+            auth:
+              type: authelia
+              forwardClientIP: true
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
+          homepage:
+            enabled: true
+            name: BorgWarehouse
+            description: "Borg backup repository manager"
+            group: Infrastructure
+            icon: https://github.com/Ravinou/borgwarehouse/raw/refs/heads/main/public/borgwarehouse-ghost.svg
+            widget:
+              enabled: false

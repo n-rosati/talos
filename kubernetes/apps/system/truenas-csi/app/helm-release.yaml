@@ -1,0 +1,73 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: truenas-csi
+  namespace: truenas-csi
+spec:
+  interval: 1h
+  releaseName: truenas-csi
+  chart:
+    spec:
+      chart: truenas-csi
+      version: 1.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: truenas
+        namespace: flux-system
+  values:
+    controller:
+      replicas: 2
+    # in truenas you must make a iSCSI portal under shares > iscsi > portals
+    truenas:
+      url: "wss://${TRUENAS_MYST_IP}"
+      defaultPool: "Tank" # Pool name, the dataset can be set in the storage class settings
+      insecureSkipTLS: true
+      existingSecret: truenas-csi-secrets
+      existingSecretKey: api-key
+    storageClasses:
+      - name: truenas-iscsi
+        isDefault: true
+        allowVolumeExpansion: true
+        parameters:
+          protocol: iscsi
+          datasetPath: "k8s/iscsi" # the dataset under the Pool set above to store in
+          compression: "LZ4"
+          sync: "STANDARD"
+          sparse: true
+          fsType: ext4
+      - name: truenas-nfs
+        isDefault: false
+        allowVolumeExpansion: true
+        parameters:
+          protocol: nfs
+          datasetPath: "k8s/nfs" # the dataset under the Pool set above to store in
+          compression: "LZ4"
+          sync: "STANDARD"
+          nfs.mountOptions: "hard,nfsvers=4.1,noatime,nconnect=4"
+          nfs.rootSquash: "false"
+    volumeSnapshotClass:
+      enabled: true
+    metrics:
+        enabled: true
+  # MUST be done manually once on initial bootstrap, before flux takes over
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: DaemonSet
+              name: truenas-csi-node
+            patch: |-
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: truenas-csi-node
+              spec:
+                template:
+                  spec:
+                    volumes:
+                      - name: iscsi-dir
+                        hostPath:
+                          path: /etc/iscsi
+                          type: DirectoryOrCreate

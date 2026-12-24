@@ -1,0 +1,69 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vita-save-sync
+  namespace: vita-save-sync
+spec:
+  interval: 2m
+  timeout: 20m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: ghcr.io/unveroleone/vita-save-sync-server
+      pullPolicy: IfNotPresent
+      tag: latest@sha256:674e222cc9d98b2a6382e90cf2c81a6ba0d046e4399d77bd205a8a5889e77139
+    service:
+      main:
+        enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 3000
+            protocol: http
+            targetPort: 3000
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - vss.${DOMAIN_0}
+    persistence:
+      data:
+        enabled: true
+        type: nfs
+        path: ${NFS_BULK_DATA}/Backups/VitaSaves
+        server: ${TRUENAS_IP}
+        mountPath: /app/data
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              probes:
+                liveness:
+                  enabled: true
+                  path: "/api/status"
+                  port: 3000
+                  type: http
+                readiness:
+                  enabled: true
+                  path: "/api/status"
+                  port: 3000
+                  type: http
+                startup:
+                  enabled: true
+                  path: "/api/status"
+                  port: 3000
+                  type: http
+              env:
+                USER_TOKEN: ${VITA_SAVE_SYNC_TOKEN}

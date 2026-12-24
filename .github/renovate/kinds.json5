@@ -12,27 +12,17 @@
         "registryAliases": {
             "bjw-s": "oci://ghcr.io/bjw-s-labs/helm",
             "cilium": "oci://quay.io/cilium/charts",
-            "cloudnative-pg": "oci://ghcr.io/cloudnative-pg/charts",
-            "element-hq": "oci://ghcr.io/element-hq/ess-helm",
+            "cnpg": "oci://ghcr.io/cloudnative-pg/charts",
             "home-ops-mirror": "oci://ghcr.io/home-operations/charts-mirror",
-            "ingress-nginx": "oci://registry.k8s.io/ingress-nginx/charts",
             "jetstack": "oci://quay.io/jetstack/charts",
             "k8tz": "https://k8tz.github.io/k8tz/",
             "metallb": "oci://quay.io/metallb/chart",
             "mogenius": "oci://ghcr.io/mogenius/helm-charts",
             "node-feature-discovery": "oci://registry.k8s.io/nfd/charts",
-            "nvidia": "https://helm.ngc.nvidia.com/nvidia",
             "prometheus-community": "oci://ghcr.io/prometheus-community/charts",
             "spegel": "oci://ghcr.io/spegel-org/helm-charts",
             "stakater": "oci://ghcr.io/stakater/charts",
-            "topolvm": "https://topolvm.github.io/topolvm",
             "truecharts": "oci://oci.trueforge.org/truecharts",
-            "weave-gitops": "oci://ghcr.io/weaveworks/charts",
-            "home-operations": "oci://ghcr.io/home-operations/charts",
-            "grafana": "oci://ghcr.io/grafana/helm-charts",
-            "grafana-community": "oci://ghcr.io/grafana-community/helm-charts",
-            "openebs": "oci://ghcr.io/openebs/charts",
-            "csi-driver-nfs": "https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts"
         }
     },
     "kubernetes": {
