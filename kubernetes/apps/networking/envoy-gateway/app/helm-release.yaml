@@ -21,3 +21,10 @@ spec:
           kubernetes:
             deploy:
               type: GatewayNamespace
+        runtimeFlags:
+          enabled:
+            - XDSNameSchemeV2
+        extensionApis:
+          enableBackend: true
+          enableEnvoyPatchPolicy: true
+          enableLua: true

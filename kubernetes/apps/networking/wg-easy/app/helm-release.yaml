@@ -15,16 +15,6 @@ spec:
         namespace: flux-system
   timeout: 5m
   maxHistory: 3
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
-  uninstall:
-    keepHistory: false
   values:
     TZ: America/Toronto
     global:
@@ -97,9 +87,3 @@ spec:
                 INIT_HOST: wireguard.${DOMAIN_0}
                 INIT_PORT: 51820
                 INIT_DNS: ${BLOCKY_IP}
-    metrics:
-      main:
-        enabled: true
-        endpoints:
-          - port: main
-            path: /metrics/prometheus

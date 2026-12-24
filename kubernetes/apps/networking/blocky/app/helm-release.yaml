@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: blocky
-      version: 25.4.1
+      version: 25.5.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -20,6 +20,9 @@ spec:
     # and/or disable its service
     global:
       stopAll: false
+    workload:
+      main:
+        replicas: 3
     service:
       dns:
         externalTrafficPolicy: Local
@@ -28,6 +31,29 @@ spec:
         integrations:
           metallb:
             enabled: true
+    blocking:
+      whitelist:
+        - name: customList
+          lists:
+            - https://raw.githubusercontent.com/n-rosati/talos/refs/heads/main/kubernetes/apps/networking/blocky/app/allowlist.txt
+            # - https://raw.githubusercontent.com/rahilpathan/pihole-whitelist/main/1.LowWL.txt
+            # - https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
+            # - https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/optional-list.txt
+      blacklist:
+        - name: customList
+          lists:
+            - https://raw.githubusercontent.com/n-rosati/talos/refs/heads/main/kubernetes/apps/networking/blocky/app/denylist.txt
+            # see https://github.com/hagezi/dns-blocklists
+            # - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/multi.txt
+      clientGroupsBlock:
+        - name: default
+          groups:
+            - default
+            - default-ads
+            # - default-tracking
+            # - default-malicious
+            # - default-suspicious
+            - customList
     k8sgateway:
       # -- list of processed domains
       domains:
@@ -38,7 +64,6 @@ spec:
         dnsChallenge:
           enabled: false
           domain: dns01.clouddns.com
-
       forward:
         enabled: false
         primary: tls://1.1.1.1
@@ -46,20 +71,16 @@ spec:
         options:
           - name: tls_servername
             value: cloudflare-dns.com
-
     # CANNOT be defined in above yaml section
     queryLog:
       # optional one of: mysql, postgresql, csv, csv-client. If empty, log to console only
       type: ""
-
     configmap:
       dashboard:
         enabled: false
-
     secret:
       datasource:
         enabled: false
-
     dependencies:
       postgresql:
         enabled: false
