@@ -32,6 +32,12 @@ spec:
         hostnames:
           - lounge.${DOMAIN_0}
         integrations:
+          envoy: 
+            enabled: true
+            auth:
+              type: authelia
+              forwardClientIP: true
+              internalHost: ${AUTHELIA_INTERNAL_DNS}
           homepage:
             enabled: true
             name: The Lounge

@@ -33,7 +33,7 @@ spec:
           envoy: 
             enabled: true
             auth:
-              type: "authelia"
+              type: authelia
               forwardClientIP: true
               internalHost: ${AUTHELIA_INTERNAL_DNS}
     persistence:
