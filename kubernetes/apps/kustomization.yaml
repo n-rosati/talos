@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - flux-system
   - kube-system
+  - media
   - networking
   - observability
   - other

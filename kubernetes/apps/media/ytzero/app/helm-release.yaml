@@ -14,18 +14,7 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  releaseName: ytzero
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
-    release_name: ytzero
-    TZ: America/Toronto
     global:
       stopAll: false
     image:

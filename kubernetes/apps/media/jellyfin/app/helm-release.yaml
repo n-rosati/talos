@@ -14,19 +14,7 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  install:
-    createNamespace: true
-    remediation:
-      retries: 3
-  upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
   values:
-    jellyfinUpdatePosterImage:
-      repository: docker.io/iceshadow/jellyfinupdateposter
-      pullPolicy: IfNotPresent
-      tag: latest@sha256:017f7d8fab4f031d39b735157b85e473486c16927a2e29a3d9abcbc0281eed3f
     global:
       stopAll: false
     credentials:
@@ -78,7 +66,7 @@ spec:
             name: data
             type: restic
             dest:
-              enabled: false # CHANGE TO true ON REINSTALL
+              enabled: true
             src:
               enabled: true
       media:
@@ -94,11 +82,9 @@ spec:
         enabled: true
       main:
         podSpec:
-          runtimeClassName: "nvidia"
           containers:
             main:
               resources:
                 limits:
-                  nvidia.com/gpu: 1
                   cpu: 4000m
-                  memory: 8Gi
+                  memory: 6Gi
