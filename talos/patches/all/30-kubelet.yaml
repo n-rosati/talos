@@ -1,9 +1,8 @@
 apiVersion: v1alpha1
 kind: KubeletConfig
-extraArgs:
-  rotate-server-certificates: "true"
 config:
   maxPods: 250
+  serverTLSBootstrap: true
   crashLoopBackOff:
     maxContainerRestartPeriod: 60s
   # Stop workloads (including CNPG) before Longhorn, then stop system-critical pods.
