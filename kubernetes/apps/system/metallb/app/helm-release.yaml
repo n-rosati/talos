@@ -16,3 +16,6 @@ spec:
   values:
     speaker:
       ignoreExcludeLB: true
+    prometheus:
+      podMonitor:
+        enabled: true
