@@ -9,6 +9,7 @@ resources:
   - jdownloader2/ks.yaml
   - nextcloud/ks.yaml
   - ntfy/ks.yaml
+  - ollama/ks.yaml
   - part-db/ks.yaml
   - pgadmin/ks.yaml
   - qbittorrent/ks.yaml
