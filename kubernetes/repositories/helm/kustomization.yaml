@@ -14,6 +14,7 @@ resources:
   - mogenius.yaml
   - node-feature-discovery.yaml
   - prometheus-community.yaml
+  - spegel.yaml
   - stakater.yaml
   - truecharts.yaml
   - truenas-csi.yaml
