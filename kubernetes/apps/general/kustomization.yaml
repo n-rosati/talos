@@ -11,7 +11,7 @@ resources:
   - ntfy/ks.yaml
   - ollama/ks.yaml
   - part-db/ks.yaml
-  # - pgadmin/ks.yaml
+  - pgadmin/ks.yaml
   - qbittorrent/ks.yaml
   - remmina/ks.yaml
   - rss-bridge/ks.yaml
