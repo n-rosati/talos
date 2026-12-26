@@ -1,8 +1,8 @@
 apiVersion: renovate-operator.mogenius.com/v1alpha1
 kind: RenovateJob
 metadata:
-  name: renovate-talos
-  namespace: renovate-operator
+  name: renovate-job
+  namespace: renovate-config
 spec:
   discoveryFilters:
     - "n-rosati/talos"
