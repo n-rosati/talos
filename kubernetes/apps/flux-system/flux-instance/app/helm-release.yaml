@@ -24,7 +24,7 @@ spec:
       sync:
         interval: 1h
         kind: GitRepository
-        url: ssh://git@github.com/owner/repo.git
+        url: ssh://git@github.com/n-rosati/talos.git
         ref: refs/heads/main
         path: kubernetes/flux-entry
         name: cluster 

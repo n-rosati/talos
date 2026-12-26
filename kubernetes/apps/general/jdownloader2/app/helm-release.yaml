@@ -49,8 +49,8 @@ spec:
               enabled: true
               type: jdownloader
               custom:
-                username: ${JDOWNLOADER_USERNAME}
-                password: ${JDOWNLOADER_PASSWORD}
+                username: ${HOMEPAGE_JDOWNLOADER_USERNAME}
+                password: ${HOMEPAGE_JDOWNLOADER_PASSWORD}
     persistence:
       config:
         volsync:

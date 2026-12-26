@@ -68,8 +68,6 @@ spec:
               url: http://wg-easy.wg-easy.svc.cluster.local:51821
               custom:
                 version: "2"
-                username: ${HOMEPAGE_WG_USERNAME}
-                password: ${HOMEPAGE_WG_PASSWORD}
     persistence:
       config:
         volsync:

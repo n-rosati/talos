@@ -4,8 +4,7 @@
   "image": "oci.trueforge.org/containerforge/devcontainer:4.4.0@sha256:e63954982b2c6957e988ef46a01bb8c72ac1ee28d90308bd68664bf1115073ce",
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
   "containerEnv": {
-    "TALOSCONFIG": "/workspaces/talos/clusters/main/talos/generated/talosconfig",
-    "KUBECONFIG": "/workspaces/talos/clusters/main/talos/generated/kubeconfig"
+    "TALOSCONFIG": "/workspaces/talos/talos/generated/talosconfig"
   },
   "customizations": {
     "vscode": {

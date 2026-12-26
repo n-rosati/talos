@@ -6,7 +6,6 @@ resources:
   - flux-system
   - games
   - general
-  - infrastructure
   - kube-system
   - media
   - networking

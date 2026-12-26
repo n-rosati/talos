@@ -1,14 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - cnpg-system
-  - system-upgrade
   - cert-manager/ks.yaml
   - clusterissuer/ks.yaml
+  - cnpg-system
+  - generic-device-plugin
   - kubernetes-reflector/ks.yaml
   - metallb/ks.yaml
   - metallb-config/ks.yaml
   - snapshot-controller/ks.yaml
+  - system-upgrade
   - truenas-csi/ks.yaml
   - valkey-operator/ks.yaml
   - volsync/ks.yaml

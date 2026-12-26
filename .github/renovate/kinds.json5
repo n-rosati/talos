@@ -23,6 +23,7 @@
             "spegel": "oci://ghcr.io/spegel-org/helm-charts",
             "stakater": "oci://ghcr.io/stakater/charts",
             "truecharts": "oci://oci.trueforge.org/truecharts",
+            "truenas-csi": "https://raw.githubusercontent.com/truenas/truenas-csi/master/charts"
         }
     },
     "kubernetes": {
