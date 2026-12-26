@@ -48,6 +48,8 @@ spec:
           nfs.rootSquash: "false"
     volumeSnapshotClass:
       enabled: true
+      annotations: 
+        snapshot.storage.kubernetes.io/is-default-class: "true"
     metrics:
         enabled: true
   # MUST be done manually once on initial bootstrap, before flux takes over
