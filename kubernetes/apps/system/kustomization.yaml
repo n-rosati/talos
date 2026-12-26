@@ -12,5 +12,5 @@ resources:
   - spegel/ks.yaml
   - system-upgrade
   - truenas-csi/ks.yaml
-  - valkey-operator/ks.yaml
+  # - valkey-operator/ks.yaml temp
   - volsync/ks.yaml
