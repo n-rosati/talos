@@ -16,3 +16,4 @@ resources:
   - prometheus-community.yaml
   - stakater.yaml
   - truecharts.yaml
+  - truenas-csi.yaml

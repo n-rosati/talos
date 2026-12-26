@@ -4,7 +4,7 @@ resources:
   - cert-manager/ks.yaml
   - clusterissuer/ks.yaml
   - cnpg-system
-  - generic-device-plugin
+  - generic-device-plugin/ks.yaml
   - kubernetes-reflector/ks.yaml
   - metallb/ks.yaml
   - metallb-config/ks.yaml
