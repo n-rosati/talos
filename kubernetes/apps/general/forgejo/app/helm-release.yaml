@@ -93,6 +93,7 @@ spec:
         readOnly: true
         objectName: forgejo-secrets
         expandObjectName: false
+        mountPath: "/var/lib/ssh-key"
         items:
           - key: public.key
             path: public.key
