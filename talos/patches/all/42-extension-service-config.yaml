@@ -1,0 +1,23 @@
+apiVersion: v1alpha1
+kind: ExtensionServiceConfig
+name: nut-client
+configFiles:
+  - content: |
+      MONITOR ups@truenas.local 1 talos-upsmon ${UPSMON_PASSWORD} secondary
+
+      MINSUPPLIES 1
+      POLLFREQ 5
+      POLLFREQALERT 5
+      DEADTIME 30
+
+      SHUTDOWNCMD "/sbin/poweroff"
+
+      NOTIFYFLAG ONLINE SYSLOG
+      NOTIFYFLAG ONBATT SYSLOG+WALL
+      NOTIFYFLAG LOWBATT SYSLOG+WALL
+      NOTIFYFLAG FSD SYSLOG+WALL
+      NOTIFYFLAG COMMOK SYSLOG
+      NOTIFYFLAG COMMBAD SYSLOG
+    mountPath: /usr/local/etc/nut/upsmon.conf
+environment:
+  - NUT_UPS=ups

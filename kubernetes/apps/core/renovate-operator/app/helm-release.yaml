@@ -1,0 +1,75 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: renovate-operator
+  namespace: renovate-operator
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: renovate-operator
+      version: 7.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: mogenius
+        namespace: flux-system
+  values:
+    route:
+      enabled: true
+      hostnames:
+        - renovate.${DOMAIN_0}
+      parentRefs:
+        - name: envoy-external
+          namespace: envoy-gateway
+    webhook:
+      enabled: true
+      route:
+        enabled: true
+        hostnames:
+          - renovate-webhook.${DOMAIN_0}
+        parentRefs:
+          - name: envoy-external
+            namespace: envoy-gateway
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+      dashboard:
+        enabled: true
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: renovate-operator
+  namespace: renovate-operator
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: renovate-operator-renovate-operator
+  extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - accept
+      - sec-fetch-mode
+      - sec-fetch-dest
+      - x-requested-with
+      - cookie
+      - authorization
+      - proxy-authorization
+      - x-forwarded-proto
+      - x-forwarded-for
+    http:
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: authelia
+          namespace: authelia
+          port: 9091
+          weight: 1
+      path: /api/authz/ext-authz/
+      headersToBackend:
+        - Remote-User
+        - Remote-Groups
+        - Remote-Email
+        - Remote-Name

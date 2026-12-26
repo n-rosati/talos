@@ -1,8 +1,0 @@
-apiVersion: tuppr.home-operations.com/v1alpha1
-kind: KubernetesUpgrade
-metadata:
-  name: kubernetes
-  namespace: system-upgrade
-spec:
-  kubernetes:
-    version: ${KUBERNETES_VERSION}
