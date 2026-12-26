@@ -9,7 +9,7 @@ resources:
   - metallb/ks.yaml
   - metallb-config/ks.yaml
   - snapshot-controller/ks.yaml
-  - spegel/ks.yaml
+  # - spegel/ks.yaml temp
   - system-upgrade
   - truenas-csi/ks.yaml
   # - valkey-operator/ks.yaml temp
