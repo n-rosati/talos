@@ -76,7 +76,7 @@ spec:
             credentials: home-s3
             retentionPolicy: "14d"
           recovery:
-            revision: "6"
+            revision: "4"
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
