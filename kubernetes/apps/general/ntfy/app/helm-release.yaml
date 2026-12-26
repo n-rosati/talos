@@ -82,7 +82,7 @@ spec:
                 NTFY_WEB_PUSH_PRIVATE_KEY:
                   secretKeyRef:
                     name: ntfy-secrets
-                    key: web-push-private
+                    key: web-push-private-key
                     expandObjectName: false
                 NTFY_WEB_PUSH_EMAIL_ADDRESS: "${PERSONAL_EMAIL}"
                 NTFY_UPSTREAM_BASE_URL: "https://ntfy.sh"
