@@ -21,6 +21,9 @@ spec:
                 pullPolicy: IfNotPresent
         container:
           imageRepository: mirror.gcr.io/envoyproxy/envoy
+          env:
+            - name: GODEBUG
+              value: "cgocheck=0"
           resources:
             requests:
               cpu: 100m
