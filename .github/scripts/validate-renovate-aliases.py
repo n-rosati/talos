@@ -5,7 +5,7 @@ import yaml
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-HELM_REPOS_DIR = REPO_ROOT / "repositories/helm"
+HELM_REPOS_DIR = REPO_ROOT / "kubernetes/repositories/helm"
 RENOVATE_CONFIG = REPO_ROOT / ".github/renovate/kinds.json5"
 
 # Extract HelmRepository names and URLs.
