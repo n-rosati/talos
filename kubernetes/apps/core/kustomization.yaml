@@ -8,4 +8,4 @@ resources:
   - lldap/ks.yaml
   - mosquitto/ks.yaml
   - renovate-operator/ks.yaml
-  # - renovate-config/ks.yaml
+  - renovate-config/ks.yaml
