@@ -17,9 +17,9 @@ spec:
     global:
       stopAll: false
     image:
-      repository: docker.io/jbtronics/part-db1
+      repository: partdborg/part-db
       pullPolicy: IfNotPresent
-      tag: v2.22.4
+      tag: 2.22.4
     credentials:
       home-s3:
         type: s3
