@@ -5,4 +5,4 @@ resources:
   - envoy.yaml
   - helm-release.yaml
   - patch-compression.yaml
-  - coraza.yaml
+  # - coraza.yaml

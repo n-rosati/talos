@@ -13,36 +13,36 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 1
-        pod:
-          volumes:
-            - name: dynamic-modules
-              image:
-                reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.6.0-dev
-                pullPolicy: IfNotPresent
-        container:
-          imageRepository: mirror.gcr.io/envoyproxy/envoy
-          env:
-            - name: GODEBUG
-              value: "cgocheck=0"
-          resources:
-            requests:
-              cpu: 100m
-            limits:
-              memory: 1Gi
-          volumeMounts:
-            - name: dynamic-modules
-              mountPath: /etc/envoy/dynamic-modules
-              readOnly: true
+        # pod:
+        #   volumes:
+        #     - name: dynamic-modules
+        #       image:
+        #         reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.6.0-dev
+        #         pullPolicy: IfNotPresent
+        # container:
+        #   imageRepository: mirror.gcr.io/envoyproxy/envoy
+        #   env:
+        #     - name: GODEBUG
+        #       value: "cgocheck=0"
+        #   resources:
+        #     requests:
+        #       cpu: 100m
+        #     limits:
+        #       memory: 1Gi
+        #   volumeMounts:
+        #     - name: dynamic-modules
+        #       mountPath: /etc/envoy/dynamic-modules
+        #       readOnly: true
       envoyService:
         externalTrafficPolicy: Local
-  dynamicModules:
-    - name: composer
-      source:
-        type: Local
-        local:
-          path: /etc/envoy/dynamic-modules/libcomposer.so
-      doNotClose: true
-      loadGlobally: false
+  # dynamicModules:
+  #   - name: composer
+  #     source:
+  #       type: Local
+  #       local:
+  #         path: /etc/envoy/dynamic-modules/libcomposer.so
+  #     doNotClose: true
+  #     loadGlobally: false
   shutdown:
     drainTimeout: 45s
   # filterOrder:
