@@ -205,8 +205,8 @@ spec:
                     key: octopart-secret
                     expandObjectName: false
                 PROVIDER_OCOTPART_ONLY_AUTHORIZED_SELLERS: "1"
-                TRUSTED_PROXIES: 172.16.0.0/16,172.17.0.0/16
-                TRUSTED_HOSTS: partdb.${DOMAIN_0},part-db-app-template.part-db.svc.cluster.local
+                TRUSTED_PROXIES: ${PODNET},${SVCNET}
+                TRUSTED_HOSTS: partdb.${DOMAIN_0},${PODNET},${SVCNET}
                 USE_GRAVATAR: "0"
     dependencies:
       postgresql:
