@@ -16,7 +16,7 @@ spec:
         namespace: flux-system
   values:
     global:
-      stopAll: true
+      stopAll: false
     mcBackupImage:
       repository: docker.io/itzg/mc-backup
       tag: 2026.12.4@sha256:afd3af84dc7a9b7095687d2403898837088601f737323bbf10e0864ea3aa12b3
@@ -109,7 +109,7 @@ spec:
         podSpec:
           containers:
             main:
-              imageSelector: j21alpineImage
+              imageSelector: j21Image
               env:
                 PATCH_DEFINITIONS: "/patches"
                 OPS: Hydranoid620,b227,BlueMoon_Live
