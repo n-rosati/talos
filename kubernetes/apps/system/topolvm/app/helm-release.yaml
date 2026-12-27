@@ -4,7 +4,7 @@ metadata:
   name: topolvm
   namespace: topolvm
 spec:
-  interval: 5m
+  interval: 1h
   releaseName: topolvm
   chart:
     spec:
@@ -14,15 +14,6 @@ spec:
         kind: HelmRepository
         name: topolvm
         namespace: flux-system
-  install:
-    createNamespace: true
-    crds: CreateReplace
-    remediation:
-      retries: 3
-  upgrade:
-    crds: CreateReplace
-    remediation:
-      retries: 3
   values:
     lvmd:
       managed: false
