@@ -69,6 +69,19 @@ spec:
               enabled: true
             src:
               enabled: true
+      config-local-py:
+        enabled: true
+        type: secret
+        objectName: pgadmin-secrets
+        expandObjectName: false
+        items:
+          - key: config-local-py
+            path: config_local.py
+        targetSelector:
+          main:
+            main:
+              mountPath: /pgadmin4/config_local.py
+              subPath: config_local.py
     workload:
       main:
         podSpec:
