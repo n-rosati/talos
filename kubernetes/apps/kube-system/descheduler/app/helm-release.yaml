@@ -23,11 +23,15 @@ spec:
           pluginConfig:
             - name: LowNodeUtilization
               args:
-                thresholdCpu: 30
-                thresholdMemory: 30
-                targetThresholds:
-                  cpu: 60
-                  memory: 60
+                nodeResourceUtilization:
+                  thresholdCpu: 30
+                  thresholdMemory: 30
+                  targetThresholds:
+                    cpu: 60
+                    memory: 60
+                evictLocalStoragePods: false
+                evictSystemCriticalPods: false
+                ignorePodsWithLocalStorageClaims: true
             - name: RemovePodsViolatingNodePressure
               args:
                 nodeFit: true
@@ -35,14 +39,11 @@ spec:
             deschedule:
               enabled:
                 - LowNodeUtilization
-                - RemoveDuplicates
                 - RemovePodsViolatingNodePressure
-                - RemovePodsViolatingNodeTaints
-                - RemovePodsViolatingNodeAffinity
-                - RemovePodsViolatingInterPodAntiAffinity
+                - RemoveDuplicates
             balance:
               enabled:
                 - RemovePodsViolatingTopologySpreadConstraint
                 - RemoveDuplicates
-                - LowNodeUtilization
+
 
