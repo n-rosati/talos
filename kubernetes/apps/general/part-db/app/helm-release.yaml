@@ -120,19 +120,19 @@ spec:
                   mkdir -p /run/php
 
                   /usr/sbin/php-fpm8.4 && exec apache2-foreground
-              # probes:
-              #   liveness:
-              #     enabled: true
-              #     type: http
-              #     path: /
-              #   readiness:
-              #     enabled: true
-              #     type: http
-              #     path: /
-              #   startup:
-              #     enabled: true
-              #     type: http
-              #     path: /
+              probes:
+                liveness:
+                  enabled: true
+                  type: http
+                  path: /
+                readiness:
+                  enabled: true
+                  type: http
+                  path: /
+                startup:
+                  enabled: true
+                  type: http
+                  path: /
               env:
                 ALLOW_ATTACHMENT_DOWNLOADS: "1"
                 ALLOW_EMAIL_PW_RESET: "true"
