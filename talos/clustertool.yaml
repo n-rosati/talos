@@ -34,9 +34,11 @@ bootstrap:
     - chart: metallb
     - chart: metallb-config
     - chart: snapshot-controller
-    - manifest: kubernetes/apps/system/topolvm/namespace.yaml
+    - manifest: kubernetes/apps/system/topolvm/app/namespace.yaml
     - chart: topolvm
-    - manifest: kubernetes/apps/system/topolvm/volumeSnapshotClass.yaml
+    - manifest: kubernetes/apps/system/topolvm/app/volumeSnapshotClass.yaml
+    - manifest: kubernetes/apps/system/lvm-disk-watcher/app/namespace.yaml
+    - chart: lvm-disk-watcher
     - chart: volsync
     - chart: cloudnative-pg
     - chart: plugin-barman-cloud

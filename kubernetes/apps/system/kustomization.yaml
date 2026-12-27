@@ -6,6 +6,7 @@ resources:
   - cnpg-system
   - generic-device-plugin/ks.yaml
   - kubernetes-reflector/ks.yaml
+  - lvm-disk-watcher/ks.yaml
   - metallb/ks.yaml
   - metallb-config/ks.yaml
   # - nvidia-operator/ks.yaml
