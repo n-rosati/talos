@@ -113,6 +113,10 @@ spec:
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
+      valkey:
+        operator:
+          persistence:
+            storageClass: truenas-iscsi
     nextcloud:
       collabora:
         enabled: true
