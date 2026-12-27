@@ -25,6 +25,8 @@ spec:
   values:
     global:
       stopAll: false
+      fallbackDefaults:
+        storageClass: truenas-nfs
     credentials:
       home-s3:
         type: s3
@@ -57,7 +59,6 @@ spec:
                 fields: '["freespace", "numfiles", "numshares"]'
     persistence:
       html:
-        storageClass: truenas-nfs
         volsync:
           - credentials: home-s3
             name: app-html
@@ -67,7 +68,6 @@ spec:
             src:
               enabled: true
       config:
-        storageClass: truenas-nfs
         volsync:
           - credentials: home-s3
             name: app-config
@@ -76,8 +76,6 @@ spec:
               enabled: true
             src:
               enabled: true
-      logs:
-        storageClass: truenas-nfs
       data:
         type: nfs
         server: ${TRUENAS_STORAGE_IP}
@@ -101,6 +99,11 @@ spec:
           password: ${CNPG_PASSWORD}
         operator:
           mode: recovery
+          cluster:
+            storage:
+              storageClass: truenas-iscsi
+            walStorage:
+              storageClass: truenas-iscsi
           backups:
             enabled: true
             revision: "10"
