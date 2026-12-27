@@ -7,7 +7,7 @@ resources:
   - home-assistant/ks.yaml
   - homepage/ks.yaml
   - jdownloader2/ks.yaml
-  # - nextcloud/ks.yaml
+  - nextcloud/ks.yaml
   - ntfy/ks.yaml
   - ollama/ks.yaml
   - part-db/ks.yaml
