@@ -8,14 +8,12 @@ spec:
   chart:
     spec:
       chart: rss-bridge
-      version: 17.3.0
+      version: 18.1.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
   values:
-    image:
-      tag: 2026-12-19@sha256:ec70ae2da66236338ca5b91c194e0f8b65826de25541306a3d6a760d6eb41c72
     credentials:
       home-s3:
         type: s3
