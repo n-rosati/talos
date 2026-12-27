@@ -19,11 +19,9 @@ spec:
       watchPlugins: true
       extraArgs:
         - --log-level=warn
-
     clusterRoleBinding:
       create: true
       clusterRoleName: cluster-admin
-
     pluginsManager:
       enabled: true
       config:
@@ -44,11 +42,9 @@ spec:
             source: https://artifacthub.io/packages/headlamp/helm-plugin/helm-plugin
             # renovate: datasource=github-releases depName=vinish86/helm-headlamp
             version: 0.1.0
-
     service:
       type: LoadBalancer
       loadBalancerIP: ${HEADLAMP_IP}
-
     httpRoute:
       enabled: true
       parentRefs:
