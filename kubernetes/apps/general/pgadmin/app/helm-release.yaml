@@ -72,13 +72,16 @@ spec:
       config-py:
         enabled: true
         type: secret
-        readOnly: true
         objectName: pgadmin-secrets
         expandObjectName: false
-        mountPath: /pgadmin4
         items:
           - key: config.py
             path: config.py
+        targetSelector:
+          main:
+            main:
+              mountPath: /pgadmin4
+              readOnly: true
     workload:
       main:
         podSpec:
