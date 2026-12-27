@@ -13,6 +13,7 @@
             "bjw-s": "oci://ghcr.io/bjw-s-labs/helm",
             "cilium": "oci://quay.io/cilium/charts",
             "cnpg": "oci://ghcr.io/cloudnative-pg/charts",
+            "descheduler": "https://kubernetes-sigs.github.io/descheduler/",
             "home-ops-mirror": "oci://ghcr.io/home-operations/charts-mirror",
             "jetstack": "oci://quay.io/jetstack/charts",
             "k8tz": "https://k8tz.github.io/k8tz/",
