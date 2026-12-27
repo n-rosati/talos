@@ -9,3 +9,11 @@ name: vfio_pci
 apiVersion: v1alpha1
 kind: KernelModuleConfig
 name: uio_pci_generic
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: dm_thin_pool
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: dm_mod
