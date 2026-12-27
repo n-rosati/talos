@@ -36,14 +36,8 @@ spec:
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
     podOptions:
-      affinity:
-        podAffinity:
-          defaultSpread: false
-          requiredDuringSchedulingIgnoredDuringExecution:
-            - labelSelector:
-                matchLabels:
-                  app: nextcloud
-              topologyKey: kubernetes.io/hostname
+      nodeSelector:
+        kubernetes.io/hostname: myst-mechanical-1
     route:
       main:
         enabled: true
