@@ -50,7 +50,7 @@ spec:
     persistence:
       nfs-vol:
         enabled: true
-        storageClass: truenas-nfs
+        type: nfs
         mountPath: /storage
         volsync:
           - credentials: home-s3
@@ -69,19 +69,6 @@ spec:
               enabled: true
             src:
               enabled: true
-      config-py:
-        enabled: true
-        type: secret
-        objectName: pgadmin-secrets
-        expandObjectName: false
-        items:
-          - key: config.py
-            path: config.py
-        targetSelector:
-          main:
-            main:
-              mountPath: /pgadmin4
-              readOnly: true
     workload:
       main:
         podSpec:
