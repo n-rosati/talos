@@ -7,9 +7,9 @@ metadata:
 spec:
   interval: 2m
   install:
-    timeout: 10m
+    timeout: 15m
   upgrade:
-    timeout: 10m
+    timeout: 15m
   chart:
     spec:
       chart: nextcloud
