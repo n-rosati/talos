@@ -71,6 +71,8 @@ spec:
               enabled: true
             src:
               enabled: true
+      logs:
+        storageClass: truenas-nfs
       data:
         type: nfs
         server: ${TRUENAS_STORAGE_IP}
