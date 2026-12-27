@@ -51,15 +51,9 @@ spec:
       nfs-vol:
         enabled: true
         type: nfs
+        server: "${TRUENAS_IP}"
+        path: ${NFS_APP_DATA}/pgAdmin
         mountPath: /storage
-        volsync:
-          - credentials: home-s3
-            name: home-s3
-            type: restic
-            dest:
-              enabled: true
-            src:
-              enabled: true
       config:
         volsync:
           - credentials: home-s3
