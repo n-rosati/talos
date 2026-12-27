@@ -122,15 +122,15 @@ spec:
                   /usr/sbin/php-fpm8.4 && exec apache2-foreground
               probes:
                 liveness:
-                  enabled: true
+                  enabled: false
                   type: http
                   path: /
                 readiness:
-                  enabled: true
+                  enabled: false
                   type: http
                   path: /
                 startup:
-                  enabled: true
+                  enabled: false
                   type: http
                   path: /
               env:
@@ -206,7 +206,7 @@ spec:
                     expandObjectName: false
                 PROVIDER_OCOTPART_ONLY_AUTHORIZED_SELLERS: "1"
                 TRUSTED_PROXIES: ${PODNET},${SVCNET}
-                TRUSTED_HOSTS: partdb.${DOMAIN_0},${PODNET},${SVCNET}
+                TRUSTED_HOSTS: partdb.${DOMAIN_0}
                 USE_GRAVATAR: "0"
     dependencies:
       postgresql:
