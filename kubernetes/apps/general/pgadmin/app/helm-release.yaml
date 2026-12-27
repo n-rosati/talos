@@ -88,4 +88,3 @@ spec:
                     name: pgadmin-secrets
                     key: admin-password
                     expandObjectName: false
-                PGADMIN_CONFIG_SHARED_STORAGE: "[{ 'name': 'Storage', 'path': '/storage', 'restricted_access': False }]"
