@@ -28,6 +28,39 @@ spec:
         encrKey: ${BACKUP_ENCRYPTION_KEY}
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
+    podOptions:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/part-of: nextcloud
+              topologyKey: kubernetes.io/hostname
+    workload:
+      # main:
+      #   podSpec:
+      #     labels:
+      #       app.kubernetes.io/part-of: nextcloud
+      nginx:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
+      notify:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
+      imaginary:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
+      # clamav:
+      #   podSpec:
+      #     labels:
+      #       app.kubernetes.io/part-of: nextcloud
+      # collabora:
+      #   podSpec:
+      #     labels:
+      #       app.kubernetes.io/part-of: nextcloud
     route:
       main:
         enabled: true
