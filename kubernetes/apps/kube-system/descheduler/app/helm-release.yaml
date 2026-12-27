@@ -15,3 +15,37 @@ spec:
         namespace: flux-system
   values:
     suspend: false
+    deschedulerPolicy:
+      apiVersion: descheduler/v1alpha2
+      kind: DeschedulerPolicy
+      profiles:
+        - name: rebalance
+          pluginConfig:
+            - name: LowNodeUtilization
+              args:
+                thresholdCpu: 30
+                thresholdMemory: 30
+                targetThresholds:
+                  cpu: 60
+                  memory: 60
+                evictLocalStoragePods: false
+                evictSystemCriticalPods: false
+                ignorePodsWithLocalStorageClaims: true
+            - name: RemovePodsViolatingNodePressure
+              args:
+                nodeFit: true
+          plugins:
+            deschedule:
+              enabled:
+                - LowNodeUtilization
+                - RemoveDuplicates
+                - RemovePodsViolatingNodePressure
+                - RemovePodsViolatingNodeTaints
+                - RemovePodsViolatingNodeAffinity
+                - RemovePodsViolatingInterPodAntiAffinity
+            balance:
+              enabled:
+                - RemovePodsViolatingTopologySpreadConstraint
+                - RemoveDuplicates
+                - LowNodeUtilization
+
