@@ -110,17 +110,27 @@ spec:
         podSpec:
           containers:
             main:
+              command: ["/bin/sh", "-c"]
+              args: 
+                - |
+                  export DATABASE_URL="$DATABASE_URL&serverVersion=18.7"
+
+                  echo "export DATABASE_URL=\"$DATABASE_URL\"" > /etc/profile.d/database-url.sh
+
+                  mkdir -p /run/php
+
+                  /usr/sbin/php-fpm8.4 && exec apache2-foreground
               probes:
                 liveness:
-                  enabled: false
+                  enabled: true
                   type: http
                   path: /
                 readiness:
-                  enabled: false
+                  enabled: true
                   type: http
                   path: /
                 startup:
-                  enabled: false
+                  enabled: true
                   type: http
                   path: /
               env:
@@ -143,7 +153,7 @@ spec:
                     key: urlnossl
                 DB_AUTOMIGRATE: true
                 DEFAULT_LANG: en
-                DEFAULT_TIMEZONE: UTC
+                DEFAULT_TIMEZONE: America/Toronto
                 DEFAULT_URI: https://partdb.${DOMAIN_0}/
                 EMAIL_SENDER_EMAIL: ${SERVICE_EMAIL}
                 EMAIL_SENDER_NAME: PartDB Service
