@@ -86,8 +86,16 @@ spec:
     workload:
       main:
         podSpec:
+          hostNetwork: true
           containers:
             main:
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
               env:
                 LLDAP_HTTP_URL: https://lldap.${DOMAIN_0}
                 LLDAP_LDAP_BASE_DN: ${LDAP_BASE_DN}
