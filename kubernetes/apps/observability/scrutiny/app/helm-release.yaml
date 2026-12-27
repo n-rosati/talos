@@ -18,7 +18,7 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/starosdev/scrutiny
-      tag: 1.82.0@sha256:d22b79417a1f0bcbee8cc291c5e58ed2381e2407753d66ca7d46ed47339ab739
+      tag: 2.2.0@sha256:cb69ea32615567e13dde0f2a279876be18f11f540cc7d2999b29aab37078c1e5
     route:
       main:
         enabled: true
