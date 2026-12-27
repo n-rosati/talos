@@ -16,27 +16,47 @@ spec:
   values:
     suspend: false
     deschedulerPolicy:
-      apiVersion: descheduler/v1alpha2
-      kind: DeschedulerPolicy
       profiles:
-        - name: rebalance
+        - name: default
           pluginConfig:
+            - name: DefaultEvictor
+              args:
+                podProtections:
+                  defaultDisabled:
+                  - "PodsWithLocalStorage"
+                  extraEnabled:
+                  - "PodsWithPVC"
+            - name: RemoveDuplicates
+            - name: RemovePodsHavingTooManyRestarts
+              args:
+                podRestartThreshold: 100
+                includingInitContainers: true
+            - name: RemovePodsViolatingNodeAffinity
+              args:
+                nodeAffinityType:
+                - requiredDuringSchedulingIgnoredDuringExecution
+            - name: RemovePodsViolatingNodeTaints
+            - name: RemovePodsViolatingInterPodAntiAffinity
+            - name: RemovePodsViolatingTopologySpreadConstraint
             - name: LowNodeUtilization
               args:
                 thresholds:
-                  cpu: 20
-                  memory: 20
+                  cpu: 30
+                  memory: 30
+                  pods: 30
                 targetThresholds:
-                  cpu: 50
-                  memory: 50
-            - name: RemovePodsViolatingNodePressure
-              args:
-                nodeFit: true
+                  cpu: 60
+                  memory: 60
+                  pods: 60
           plugins:
-            deschedule:
-              enabled:
-                - LowNodeUtilization
-                - RemovePodsViolatingNodePressure
             balance:
               enabled:
+                - RemoveDuplicates
                 - RemovePodsViolatingTopologySpreadConstraint
+                - LowNodeUtilization
+            deschedule:
+              enabled:
+                - RemovePodsHavingTooManyRestarts
+                - RemovePodsViolatingNodeTaints
+                - RemovePodsViolatingNodeAffinity
+                - RemovePodsViolatingInterPodAntiAffinity
