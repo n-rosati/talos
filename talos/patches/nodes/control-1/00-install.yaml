@@ -16,7 +16,6 @@ installer:
   #             - siderolabs/qemu-guest-agent
   #             - siderolabs/realtek-firmware
   #             - siderolabs/util-linux-tools
-  #     bootloader: sd-boot
   # These comments are documentation only. To change the image, register the
   # updated customization with Image Factory and replace the schematic ID below.
   # Existing nodes require an image upgrade; genconfig/apply alone is not enough.

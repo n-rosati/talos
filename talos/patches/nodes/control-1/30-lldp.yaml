@@ -1,0 +1,10 @@
+apiVersion: v1alpha1
+kind: ExtensionServiceConfig
+name: lldpd
+configFiles:
+  - mountPath: /usr/local/etc/lldpd/lldpd.conf
+    content: |
+      configure system description "Kubernetes control-1"
+      configure lldp portidsubtype ifname
+      configure lldp management-addresses-advertisements
+      configure lldp capabilities-advertisements
