@@ -14,75 +14,48 @@ spec:
         name: home-ops-mirror
         namespace: flux-system
   values:
-    initContainers:
-      - # Generate kubeconfig file. Can be removed when https://github.com/kubernetes-sigs/headlamp/issues/1826 is resolved
-        command:
-          - /bin/sh
-          - "-c"
-          - |
-            kubectl config set-cluster main --server=https://kubernetes.default.svc --certificate-authority=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
-            kubectl config set-credentials main --token=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
-            kubectl config set-context main --cluster=main --user=main
-            kubectl config use-context main
-        env:
-          - name: KUBERNETES_SERVICE_HOST
-            valueFrom:
-              fieldRef:
-                fieldPath: status.hostIP
-          - name: KUBERNETES_SERVICE_PORT
-            value: "6443"
-          - name: KUBECONFIG
-            value: /home/headlamp/.config/Headlamp/kubeconfigs/config
-        image: alpine/kubectl:1.38.0
-        name: create-kubeconfig
-        securityContext:
-          capabilities:
-            drop:
-              - ALL
-          privileged: false
-          readOnlyRootFilesystem: true
-          runAsGroup: 101
-          runAsNonRoot: true
-          runAsUser: 100
-        volumeMounts:
-          - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
-            name: kubeconfig
-            readOnly: false
-    volumes:
-      - name: kubeconfig
-        emptyDir: {}
-    volumeMounts:
-      - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
-        name: kubeconfig
-        readOnly: true
     config:
+      unsafeUseServiceAccountToken: true
       watchPlugins: true
+      extraArgs:
+        - --log-level=warn
+
+    clusterRoleBinding:
+      create: true
+      clusterRoleName: cluster-admin
+
     pluginsManager:
       enabled: true
-      configContent: |
+      config:
         plugins:
           - name: flux
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
             # renovate: datasource=docker depName=ghcr.io/headlamp-k8s/headlamp-plugin-flux
-            version: 0.7.0
+            version: 0.8.0
           - name: cert-manager
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager
             # renovate: datasource=docker depName=ghcr.io/headlamp-k8s/headlamp-plugin-cert-manager
-            version: 0.1.0
+            version: 0.1.1
           - name: metallb
             source: https://artifacthub.io/packages/headlamp/headlamp-metallb-plugin/headlamp-metallb-plugin
             # renovate: datasource=github-releases depName=YotamKorah/headlamp-metallb-plugin
             version: 0.5.1
+          - name: helm-plugin
+            source: https://artifacthub.io/packages/headlamp/helm-plugin/helm-plugin
+            # renovate: datasource=github-releases depName=vinish86/helm-headlamp
+            version: 0.1.0
+
     service:
       type: LoadBalancer
       loadBalancerIP: ${HEADLAMP_IP}
+
     httpRoute:
       enabled: true
       parentRefs:
         - name: envoy-internal
           namespace: envoy-gateway
       hostnames:
-        - headlamp.${DOMAIN_0}
+        - headlamp.${DOMAIN}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
