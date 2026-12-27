@@ -8,6 +8,8 @@ spec:
   interval: 2m
   install:
     timeout: 10m
+  upgrade:
+    timeout: 10m
   chart:
     spec:
       chart: nextcloud
