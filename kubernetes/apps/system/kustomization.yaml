@@ -8,8 +8,9 @@ resources:
   - kubernetes-reflector/ks.yaml
   - metallb/ks.yaml
   - metallb-config/ks.yaml
+  # - nvidia-operator/ks.yaml
   - snapshot-controller/ks.yaml
   - system-upgrade
-  - truenas-csi/ks.yaml
+  - topolvm/ks.yaml
   # - valkey-operator/ks.yaml temp
   - volsync/ks.yaml

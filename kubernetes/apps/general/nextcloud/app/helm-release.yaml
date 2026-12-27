@@ -99,11 +99,6 @@ spec:
           password: ${CNPG_PASSWORD}
         operator:
           mode: recovery
-          cluster:
-            storage:
-              storageClass: truenas-iscsi
-            walStorage:
-              storageClass: truenas-iscsi
           backups:
             enabled: true
             revision: "10"
@@ -113,6 +108,9 @@ spec:
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
+          cluster:
+            instances: 1
+            singleNode: true
       valkey:
         operator:
           persistence:

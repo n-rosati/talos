@@ -5,20 +5,24 @@ installer:
   # customization:
   #     systemExtensions:
   #         officialExtensions:
+  #             - siderolabs/amd-ucode
   #             - siderolabs/iscsi-tools
   #             - siderolabs/nfs-utils
   #             - siderolabs/nfsrahead
+  #             - siderolabs/libvirt
+  #             - siderolabs/lldp
   #             - siderolabs/nut-client
+  #             - siderolabs/nvme-cli
   #             - siderolabs/qemu-guest-agent
+  #             - siderolabs/realtek-firmware
   #             - siderolabs/util-linux-tools
   #     bootloader: sd-boot
   # These comments are documentation only. To change the image, register the
   # updated customization with Image Factory and replace the schematic ID below.
   # Existing nodes require an image upgrade; genconfig/apply alone is not enough.
-  image: factory.talos.dev/metal-installer-secureboot/23e20aec7718ef8569fad30b1d1090b57808080e0752afbb2cba734e8b7d7221:${TALOS_VERSION}
+  image: factory.talos.dev/metal-installer-secureboot/1096d246770844dc5ebecfe1a2b2d6ee69ca012f708fbf662d0cf5191880eca2:${TALOS_VERSION}
 provisioning:
   diskSelector:
     # Exclude loop devices and installation media. Refine this to the intended
     # disk's serial or dev_path when more than one writable disk matches.
-    match: disk.size <= 2000u * GB && disk.transport != "" && !disk.readonly && !disk.cdrom && !disk.dev_path.startsWith("/dev/loop")
-
+    match: disk.size <= 500u * GB && disk.transport != "" && !disk.readonly && !disk.cdrom && !disk.dev_path.startsWith("/dev/loop")

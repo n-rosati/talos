@@ -2,14 +2,15 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: truenas-csi
+  name: topolvm
   namespace: flux-system
 spec:
-  interval: 10m
+  interval: 1h
   retryInterval: 10m
   timeout: 10m
-  path: kubernetes/apps/system/truenas-csi/app
+  path: kubernetes/apps/system/topolvm/app
   prune: true
   sourceRef:
     kind: GitRepository
     name: cluster
+

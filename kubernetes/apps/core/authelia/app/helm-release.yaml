@@ -53,6 +53,9 @@ spec:
             credentials: home-s3
           monitoring:
             enablePodMonitor: true
+          cluster:
+            instances: 1
+            singleNode: true
     persistence:
       authelia-secrets:
         enabled: true
@@ -65,7 +68,7 @@ spec:
             path: oidc-hmac-secret
     workload:
       main:
-        replicas: 2
+        replicas: 1
         podSpec:
           containers:
             main:

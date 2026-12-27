@@ -14,8 +14,9 @@ resources:
   - metallb.yaml
   - mogenius.yaml
   - node-feature-discovery.yaml
+  - nvidia.yaml
   - prometheus-community.yaml
   - spegel.yaml
   - stakater.yaml
+  - topolvm.yaml
   - truecharts.yaml
-  - truenas-csi.yaml

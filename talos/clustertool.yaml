@@ -11,12 +11,12 @@ nodes:
   - name: control-1
     role: control-plane
     address: ${CONTROL1IP}
-  - name: control-2
-    role: control-plane
-    address: ${CONTROL2IP}
-  - name: control-3
-    role: control-plane
-    address: ${CONTROL3IP}
+  # - name: control-2
+  #   role: control-plane
+  #   address: ${CONTROL2IP}
+  # - name: control-3
+  #   role: control-plane
+  #   address: ${CONTROL3IP}
 # CRDs are applied before Cilium and the kubelet CSR approver.
 # Steps run once both charts and all nodes are ready, namespaces exist and health checks pass.
 # Chart and CRD names refer to HelmRelease metadata.name. Each list runs in order.
@@ -34,9 +34,9 @@ bootstrap:
     - chart: metallb
     - chart: metallb-config
     - chart: snapshot-controller
-    - manifest: kubernetes/apps/system/truenas-csi/namespace.yaml
-    - manifest: kubernetes/apps/system/truenas-csi/.secret.yaml
-    - chart: truenas-csi
+    - manifest: kubernetes/apps/system/topolvm/namespace.yaml
+    - chart: topolvm
+    - manifest: kubernetes/apps/system/topolvm/volumeSnapshotClass.yaml
     - chart: volsync
     - chart: cloudnative-pg
     - chart: plugin-barman-cloud

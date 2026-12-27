@@ -62,7 +62,7 @@ spec:
       enabled: true
     operator:
       rollOutPods: true
-      replicas: 2
+      replicas: 1
     rollOutCiliumPods: true
     # For wireguard
     socketLB:

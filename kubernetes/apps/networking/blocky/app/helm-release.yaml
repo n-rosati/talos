@@ -20,7 +20,7 @@ spec:
       stopAll: false
     workload:
       main:
-        replicas: 2
+        replicas: 1
     service:
       dns:
         externalTrafficPolicy: Local

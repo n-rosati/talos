@@ -1,4 +1,4 @@
 apiVersion: v1alpha1
 kind: HostnameConfig
 auto: off
-hostname: myst-mechanical-1
+hostname: control-1
