@@ -75,7 +75,7 @@ spec:
         readOnly: true
         objectName: pgadmin-secrets
         expandObjectName: false
-        mountPath: /pgadmin4/config.py
+        mountPath: /pgadmin4
         items:
           - key: config.py
             path: config.py
