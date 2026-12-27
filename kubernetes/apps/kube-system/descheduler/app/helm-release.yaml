@@ -28,9 +28,6 @@ spec:
                 targetThresholds:
                   cpu: 60
                   memory: 60
-                evictLocalStoragePods: false
-                evictSystemCriticalPods: false
-                ignorePodsWithLocalStorageClaims: true
             - name: RemovePodsViolatingNodePressure
               args:
                 nodeFit: true
