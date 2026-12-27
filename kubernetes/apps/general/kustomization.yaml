@@ -10,7 +10,7 @@ resources:
   - nextcloud/ks.yaml
   - ntfy/ks.yaml
   - ollama/ks.yaml
-  # - part-db/ks.yaml
+  - part-db/ks.yaml
   - pgadmin/ks.yaml
   - qbittorrent/ks.yaml
   - remmina/ks.yaml
