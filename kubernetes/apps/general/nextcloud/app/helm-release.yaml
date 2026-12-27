@@ -37,10 +37,10 @@ spec:
                   app.kubernetes.io/part-of: nextcloud
               topologyKey: kubernetes.io/hostname
     workload:
-      # main:
-      #   podSpec:
-      #     labels:
-      #       app.kubernetes.io/part-of: nextcloud
+      main:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
       nginx:
         podSpec:
           labels:
@@ -53,14 +53,14 @@ spec:
         podSpec:
           labels:
             app.kubernetes.io/part-of: nextcloud
-      # clamav:
-      #   podSpec:
-      #     labels:
-      #       app.kubernetes.io/part-of: nextcloud
-      # collabora:
-      #   podSpec:
-      #     labels:
-      #       app.kubernetes.io/part-of: nextcloud
+      clamav:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
+      collabora:
+        podSpec:
+          labels:
+            app.kubernetes.io/part-of: nextcloud
     route:
       main:
         enabled: true
