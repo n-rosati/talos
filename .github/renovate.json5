@@ -20,6 +20,7 @@
     },
     "ignorePaths": [
         "**/*.sops.*",
+        "**/*.secret.yaml",
         "**/.archive/**",
         "**/archive/**",
         "**/resources/**"
