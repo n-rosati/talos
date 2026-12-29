@@ -26,6 +26,3 @@ spec:
           value: ${S3_SECRET_KEY}
     retentionPolicy: "30d"
     schedule: "0 0 3 * * *"
-  enableWALArchiver: true
-  nodes: 1
-  singleNode: true
