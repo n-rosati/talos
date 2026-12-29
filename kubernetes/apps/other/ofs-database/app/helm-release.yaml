@@ -49,10 +49,14 @@ spec:
           cluster:
             instances: 1
             singleNode: true
-        service:
-          main:
-            type: LoadBalancer
-            loadBalancerIP: ${OFS_DATABASE_IP}
-            integrations:
-              metallb:
-                enabled: true
+            managed:
+                services:
+                  additional:
+                    - selectorType: rw
+                      serviceTemplate:
+                        metadata:
+                          name: ofs-database-external
+                          annotations:
+                            metallb.io/loadBalancerIPs: "${OFS_DATABASE_IP}"
+                        spec:
+                          type: LoadBalancer
