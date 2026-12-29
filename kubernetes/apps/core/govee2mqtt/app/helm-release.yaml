@@ -18,7 +18,7 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/wez/govee2mqtt
-      # renovate: datasource=github-tags depName=wez/govee2mqtt versioning=regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})-(?<build>[a-f0-9]+)$
+      # renovate: datasource=github-tags depName=wez/govee2mqtt versioning=regex:^(?<major>\d{4})\.(?<minor>\d{2})\.(?<patch>\d{2})-(?<build>[a-f0-9]+)$
       tag: 2025.04.13-17d43d72@sha256:48bc6917ee88ef8421d19dd5422b8ca7b69f7b1ba3f926516a773ccd088c4f9b
     service:
       main:

@@ -30,6 +30,21 @@ spec:
     workload:
       main:
         enabled: false
+    service:
+      main:
+        enabled: true
+        primary: true
+        type: LoadBalancer
+        loadBalancerIP: ${OFS_DATABASE_IP}
+        integrations:
+          metallb:
+            enabled: true
+        ports:
+          main:
+            enabled: true
+            port: 5432
+            targetPort: 5432
+            protocol: tcp
     dependencies:
       postgresql:
         enabled: true
