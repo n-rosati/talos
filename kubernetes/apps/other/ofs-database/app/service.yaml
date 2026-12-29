@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ofs-database-external
+  namespace: ofs-database
+  annotations:
+    metallb.io/loadBalancerIPs: "${OFS_DATABASE_IP}"
+spec:
+  type: LoadBalancer
+  selector:
+    cnpg.io/cluster: ofs-database-app-template-cnpg-main
+    role: primary
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      protocol: TCP
