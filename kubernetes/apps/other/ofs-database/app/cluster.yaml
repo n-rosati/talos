@@ -1,0 +1,32 @@
+# cluster.yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ofs-database
+  namespace: ofs-database
+spec:
+  instances: 1
+  storage:
+    size: 10Gi
+  bootstrap:
+    initdb:
+      database: ofs-database
+      owner: ofs-database
+      secret:
+        name: app-user-credentials
+  backup:
+    barmanObjectStore:
+      destinationPath: ${S3_URL}/ofs-database
+      endpointURL: ${S3_ENDPOINT}
+      s3ForcePathStyle: true
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: ${S3_ACCESS_KEY_ID}
+        - name: AWS_SECRET_ACCESS_KEY
+          value: ${S3_SECRET_ACCESS_KEY}
+    retentionPolicy: "30d"
+    schedule: "0 0 3 * * *"
+  enableWALArchiver: true
+  walArchiveRetention: "30d"
+  nodes: 1
+  singleNode: true
