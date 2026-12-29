@@ -18,11 +18,9 @@ spec:
     j21graalvmImage:
       repository: ghcr.io/itzg/minecraft-server
       tag: 2026.12.2-java21-graalvm@sha256:d1e41712a37b0738cf8e65da07b41dcd6c5f994fe3e16ec5d81eec4ffd37d77e
-      pullPolicy: Always
     mcBackupImage:
       repository: docker.io/itzg/mc-backup
       tag: 2026.12.4@sha256:afd3af84dc7a9b7095687d2403898837088601f737323bbf10e0864ea3aa12b3
-      pullPolicy: Always
     global:
       stopAll: false
     service:

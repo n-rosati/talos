@@ -18,7 +18,6 @@ spec:
       stopAll: false
     image:
       repository: codeberg.org/forgejo/forgejo
-      pullPolicy: IfNotPresent
       tag: 17.0.5-rootless
     credentials:
       home-s3:

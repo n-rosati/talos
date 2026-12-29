@@ -19,7 +19,6 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/unveroleone/vita-save-sync-server
-      pullPolicy: IfNotPresent
       tag: latest@sha256:674e222cc9d98b2a6382e90cf2c81a6ba0d046e4399d77bd205a8a5889e77139
     service:
       main:

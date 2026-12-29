@@ -19,7 +19,6 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/pelski/ytzero
-      pullPolicy: IfNotPresent
       tag: 2026.12.13
     credentials:
       home-s3:
