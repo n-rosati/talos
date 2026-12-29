@@ -30,19 +30,6 @@ spec:
     workload:
       main:
         enabled: false
-    service:
-      main:
-        type: LoadBalancer
-        loadBalancerIP: ${OFS_DATABASE_IP}
-        integrations:
-          metallb:
-            enabled: true
-        ports:
-          main:
-            enabled: true
-            port: 5432
-            targetPort: 5432
-            protocol: tcp
     dependencies:
       postgresql:
         enabled: true
@@ -62,3 +49,10 @@ spec:
           cluster:
             instances: 1
             singleNode: true
+        service:
+          main:
+            type: LoadBalancer
+            loadBalancerIP: ${OFS_DATABASE_IP}
+            integrations:
+              metallb:
+                enabled: true
