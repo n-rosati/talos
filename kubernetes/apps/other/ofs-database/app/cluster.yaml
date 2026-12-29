@@ -27,6 +27,5 @@ spec:
     retentionPolicy: "30d"
     schedule: "0 0 3 * * *"
   enableWALArchiver: true
-  walArchiveRetention: "30d"
   nodes: 1
   singleNode: true
