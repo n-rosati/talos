@@ -2,10 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "ClusterTool Cluster",
   "image": "oci.trueforge.org/containerforge/devcontainer:4.4.0@sha256:24d01f665ae928f5b3cdb9b78d3b263370ab6ca34775c74d62fa82d603e772db",
+  "postCreateCommand": "talosctl kubeconfig /workspaces/talos/talos/generated/kubeconfig",
   "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
-  "containerEnv": {
-    "TALOSCONFIG": "/workspaces/talos/talos/generated/talosconfig"
-  },
   "customizations": {
     "vscode": {
       "extensions": [
