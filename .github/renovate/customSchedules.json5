@@ -5,9 +5,7 @@
             "matchDepNames": [
                 "renovate/renovate"
             ],
-            "schedule": [
-                "0 */12 * * *"
-            ]
+            "prHourlyLimit": 1
         }
     ]
 }
