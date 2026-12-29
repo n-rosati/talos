@@ -47,7 +47,7 @@ spec:
       postgresql:
         enabled: true
         depconfig:
-          password: thisisatest
+          password: ${CNPG_PASSWORD}
         operator:
           mode: standalone
           backups:
