@@ -15,7 +15,10 @@ spec:
         namespace: flux-system
   values:
     global:
-      stopAll: true
+      stopAll: false
+    image:
+      repository: oci.trueforge.org/containerforge/whoami
+      tag: "1.12.0@sha256:9ed5d0de8d00aeb16d2788a533da2b0739799592977f72e63c49bfee9459b2d7"
     credentials:
       home-s3:
         type: s3
@@ -24,6 +27,9 @@ spec:
         encrKey: ${BACKUP_ENCRYPTION_KEY}
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
+    workload:
+      main:
+        enabled: false
     dependencies:
       postgresql:
         enabled: true
