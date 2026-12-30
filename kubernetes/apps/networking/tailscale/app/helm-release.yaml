@@ -7,7 +7,7 @@ spec:
   interval: 2m
   chart:
     spec:
-      chart: wg-easy
+      chart: tailscale
       version: 14.4.0
       sourceRef:
         kind: HelmRepository
