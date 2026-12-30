@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tailscale
+  namespace: tailscale
+spec:
+  interval: 2m
+  chart:
+    spec:
+      chart: wg-easy
+      version: 14.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  valuesFrom:
+    - kind: Secret
+      name: tailscale-secrets
+      valuesKey: authkey
+      targetPath: tailscale.authkey
+  values:
+    global:
+      stopAll: false
+    tailscale:
+      authkey: a
+      accept_dns: true
+      routes: "192.168.2.0/24"
+      advertise_as_exit_node: true
