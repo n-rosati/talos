@@ -5,4 +5,3 @@ resources:
   - envoy-gateway/ks.yaml
   - cloudflareddns/ks.yaml
   - tailscale/ks.yaml
-  - wg-easy/ks.yaml
