@@ -19,7 +19,7 @@ spec:
       stopAll: false
     image:
       repository: ghcr.io/pelski/ytzero
-      tag: 2026.12.13
+      tag: 2026.12.14
     credentials:
       home-s3:
         type: s3
