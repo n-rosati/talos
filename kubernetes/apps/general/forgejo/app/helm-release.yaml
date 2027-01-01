@@ -28,9 +28,12 @@ spec:
         accessKey: ${S3_ACCESS_KEY}
         secretKey: ${S3_SECRET_KEY}
     service:
-      main:
-        enabled: true
+      ldap:
         type: LoadBalancer
+        loadBalancerIP: ${FORGEJO_IP}
+        integrations:
+          metallb:
+            enabled: true
         ports:
           main:
             enabled: true
