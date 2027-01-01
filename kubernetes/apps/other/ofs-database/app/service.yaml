@@ -5,6 +5,7 @@ metadata:
   namespace: ofs-database
   annotations:
     metallb.io/loadBalancerIPs: "${OFS_DATABASE_IP}"
+    metallb.io/ip-allocated-from-pool: main
 spec:
   type: LoadBalancer
   selector:
